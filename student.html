@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>圖面急診室 學生練習</title>
+<meta name="description" content="機械製圖第六章尺度標註與註解，學生自主練習網頁：逐關複習、自我檢測、錯題練習。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+:root{--ink:#241d1a;--fire:#d1370f;--melt:#ffcb4d;--ok:#08703f;--dim:#0a8a4a;--num:#c8171e;--paper:#fff;font-size:clamp(16px,min(1.12vw,2.05vh),42px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--melt);color:var(--ink);font:500 1rem/1.5 'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-tap-highlight-color:transparent;overflow:hidden}
+button{font:700 1rem/1.25 inherit;font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:focus-visible,input:focus-visible,svg [tabindex]:focus-visible{outline:4px solid #0b6fb8;outline-offset:2px}
+h1,h2,h3,p,ul{margin:0}h2{font-size:1.9rem;line-height:1.2;font-weight:900}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{background:var(--ink);color:#fff;display:flex;gap:.6rem;align-items:center;padding:.35rem .8rem;flex-wrap:wrap}
+#ph{display:flex;flex:1 1 24rem;gap:.25rem}
+#ph button{flex:1;padding:.2rem .4rem;font-size:.85rem;border-bottom:.3rem solid #6b5f59;color:#d9cfca}
+#ph button.on{color:#fff;border-color:var(--melt)}#ph button.past{border-color:var(--fire)}
+#clk{font:600 1.35rem Barlow,sans-serif;padding:0 .8rem;border-radius:.4rem;background:#453a35;display:flex;gap:.6rem;align-items:center}
+#clk small{font:500 .8rem 'Noto Sans TC',sans-serif;color:#ffe2a0}
+#tl{display:flex;gap:.25rem}#tl button{padding:.2rem .7rem;font-size:.9rem;border-radius:.4rem}#tl button[aria-pressed=true]{background:var(--melt);color:var(--ink)}
+#stage{position:relative;overflow:auto;height:100%}
+</style>
+<header id="top"><nav id="ph" aria-label="課程階段"></nav>
+<button id="clk" title="點一下暫停或繼續"><span id="ct">00:00</span><small id="cs">尚未開始</small></button>
+<b id="ht">學生練習</b><button id="bmap">關卡地圖</button><div id="tl"><button id="bpen" aria-pressed="false">畫筆</button><button id="bpick">抽號</button><button id="bnote" aria-pressed="false" hidden>提示</button><button id="bsnd" aria-pressed="true">音效</button><button id="bfs">全螢幕</button></div></header>
+<style>
+.cover{height:100%;min-height:30rem;background:var(--fire);color:#fff;position:relative;overflow:hidden}
+.cover svg{position:absolute;right:0;bottom:0;height:100%;width:100%}
+.cover>div{position:relative;padding:3.2rem 0 0 4vw;max-width:36rem}
+.cover h1{font-size:4.1rem;line-height:1.08;font-weight:900}
+.cover p{font-size:1.35rem;margin:1.2rem 0 1.8rem;max-width:24rem}
+.go{background:var(--ink);color:#fff;font-size:1.4rem;padding:1rem 2rem;border-radius:.6rem;margin:0 .6rem .6rem 0}
+.go.alt{background:#fff;color:var(--ink)}
+@media(max-width:800px){.cover h1{font-size:2.8rem}.cover>div{padding:1.5rem 1.2rem 0}.cover svg{height:50%}}
+</style>
+<main id="stage"><section class="cover">
+<svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#ffb52e"/></linearGradient></defs>
+<circle cx="850" cy="270" r="330" fill="#e2501f"/><circle cx="850" cy="270" r="215" fill="#ef6a2b"/>
+<path d="M0 640H1200V700H0Z" fill="#8f2207"/>
+<g><path d="M600 430H1130V650H600Z" fill="#5a4034"/><path d="M620 450H1110V650H620Z" fill="#d9a35f"/><path d="M620 450H1110V474H620Z" fill="#edbf80"/>
+<path d="M800 450L812 520H760V600H970V520H848L860 450Z" fill="url(#mt)"/><path d="M600 540H1130" stroke="#5a4034" stroke-width="5"/>
+<g fill="#b98443"><circle cx="660" cy="500" r="5"/><circle cx="700" cy="590" r="5"/><circle cx="1030" cy="500" r="5"/><circle cx="1060" cy="600" r="5"/><circle cx="690" cy="540" r="4"/><circle cx="1000" cy="570" r="4"/></g></g>
+<path d="M838 232C826 290 822 360 822 470H842C842 360 850 300 868 246Z" fill="url(#mt)"/>
+<g transform="rotate(-24 930 190)"><path d="M835 110H1045L1020 285Q1015 300 1000 300H880Q865 300 860 285Z" fill="#33292a"/><path d="M985 110H1045L1020 285Q1015 300 1000 300H965Z" fill="#1d1718"/><path d="M822 96H1058V122H822Z" fill="#57484a"/><path d="M842 100H1040V112H842Z" fill="#ffd566"/><path d="M930 -120V96M1058 200H1210" stroke="#1d1718" stroke-width="16"/></g>
+<g fill="#ffe27a"><circle cx="780" cy="420" r="6"/><circle cx="752" cy="380" r="4"/><circle cx="890" cy="410" r="6"/><circle cx="915" cy="365" r="4"/><circle cx="800" cy="345" r="3"/><circle cx="880" cy="330" r="3"/></g>
+<g stroke="#fff" stroke-width="2.5" fill="#fff"><path d="M760 606V676M970 606V676M760 665H970" fill="none"/><path d="M760 665l22-4v8zM970 665l-22-4v8z" stroke="none"/></g><text x="865" y="656" fill="#fff" font-family="Barlow,sans-serif" font-size="30" font-weight="600" text-anchor="middle">?</text>
+</svg>
+<div><h1>鑄造廠<br>圖面急診室</h1><p>第六章 尺度標註與註解。一個數字標錯，整爐鐵水報廢。今天，你就是值班醫生。</p><div class="cta"><button class="go" data-home2>開始練習</button></div></div>
+</section></main>
+<style>
+#bot{background:var(--ink);color:#fff;display:flex;gap:.6rem;align-items:center;padding:.45rem .8rem;flex-wrap:wrap}
+#bot .nv{background:var(--fire);padding:.7rem 1.5rem;border-radius:.5rem;font-size:1.15rem}#prev{background:#55483f!important}
+#ttl{flex:1 1 10rem;text-align:center;font-size:1.1rem}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);height:100%;min-height:100%}
+.paper{background:var(--paper);display:grid;place-items:center;position:relative;padding:.6rem;overflow:hidden}
+.paper>svg{width:100%;height:100%;max-height:100%;position:absolute;inset:0;padding:.6rem}
+.panel{padding:1.1rem 1.4rem;display:flex;flex-direction:column;gap:.7rem;overflow:auto}
+.panel p,.panel li{font-size:1.25rem}.panel ul{padding-left:1.2rem}
+.row{display:flex;flex-wrap:wrap;gap:.6rem}
+.b{background:var(--ink);color:#fff;border-radius:.55rem;padding:.85rem 1.3rem;font-size:1.25rem}
+.b.f{background:var(--fire)}.b.w,.opt{background:#fff;color:var(--ink)}.b:disabled{opacity:.4}
+.opt{border-radius:.6rem;padding:.75rem 1rem;font-size:1.4rem;text-align:left;flex:1 1 100%;display:flex;gap:.8rem;align-items:center}
+.opt i{font:600 1.4rem/1 Barlow,sans-serif;background:var(--ink);color:#fff;border-radius:50%;width:2.3rem;height:2.3rem;display:grid;place-items:center;flex:none}
+.opt.ok{background:var(--ok);color:#fff}.opt.no{background:#f1d4cb;color:#7a3a28;text-decoration:line-through}
+.ox .opt{flex:1 1 40%;justify-content:center;font-size:4rem;padding:1.2rem;font-weight:900}
+.on{background:var(--ink)!important;color:#fff!important}
+.fb{background:#fff;border-radius:.6rem;padding:.9rem 1rem;font-size:1.28rem;font-weight:700}.fb.ok{background:var(--ok);color:#fff}.fb.no{background:var(--fire);color:#fff}.fb:empty{display:none}
+.dots{display:flex;gap:.4rem}.dots i{width:1.5rem;height:.5rem;border-radius:1rem;background:#c98f1d}.dots i.d{background:var(--ink)}
+.big{font-size:3.4rem;font-weight:900;text-align:center;line-height:1.35;padding:1rem}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.push{margin-top:auto}
+svg text{font-family:Barlow,'Noto Sans TC',sans-serif;font-weight:500}
+.o{stroke:#111;stroke-width:4;fill:none;stroke-linejoin:round;stroke-linecap:round}.d{stroke:var(--dim);stroke-width:1.8;fill:none}.c{stroke:#1186c9;stroke-width:1.6;stroke-dasharray:20 5 4 5;fill:none}.h{stroke:#b3259a;stroke-width:2.4;stroke-dasharray:9 6;fill:none}
+.a{fill:var(--dim)}.n{fill:var(--num);font-size:27px;paint-order:stroke;stroke:#fff;stroke-width:4;stroke-linejoin:round}.tapme .n{stroke:none}.lab{font-size:21px;font-weight:700}.y{stroke:var(--fire);stroke-width:7;fill:none}
+.tapme{cursor:pointer}.pulse{animation:pu 1.4s infinite}@keyframes pu{50%{opacity:.45}}
+input[type=range]{width:100%;height:48px;accent-color:var(--fire);cursor:pointer}
+label{font-weight:700;font-size:1.1rem}
+@media(max-width:800px) and (orientation:portrait){.split{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto}.paper{height:76vw;min-height:240px;max-height:46vh;position:sticky;top:0;z-index:2;border-bottom:3px solid var(--ink)}.panel{overflow:visible}.big{font-size:2rem}#ttl{order:-1;flex-basis:100%}#bot .nv{padding:.6rem .8rem}#ph button{font-size:.8rem}}
+#pen{position:absolute;inset:0;z-index:5;touch-action:none;cursor:crosshair}
+#pt{position:fixed;z-index:6;left:1rem;top:5.2rem;display:flex;flex-direction:column;gap:.4rem;background:var(--ink);padding:.5rem;border-radius:.7rem;color:#fff}#pt button{width:3.4rem;border-radius:.4rem}
+#note{position:fixed;z-index:7;right:1rem;top:4.6rem;width:min(30rem,90vw);background:var(--ink);color:#fff;border-radius:.8rem;padding:1.1rem 1.3rem;font-size:1.08rem}
+#toast{position:fixed;z-index:20;left:50%;bottom:6rem;transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:.7rem;padding:.4rem .5rem .4rem 1.2rem;display:flex;gap:.8rem;align-items:center;font-weight:700;box-shadow:0 4px 0 var(--ink)}#toast button{background:var(--melt);border-radius:.5rem;padding:.3rem 1rem}
+dialog{border:0;border-radius:1rem;padding:1.6rem 2rem;background:#fff;color:var(--ink);text-align:center;max-width:92vw}dialog::backdrop{background:#241d1acc}
+#pn{font:600 9rem/1.1 Barlow,sans-serif;color:var(--fire)}
+#ht,#bmap{display:none}.cov #top,.cov #bot{display:none}body.cov{grid-template-rows:minmax(0,1fr)}.tapme[data-v] circle,.tapme[data-q] circle{stroke:transparent;stroke-width:22;pointer-events:all}
+.home #ph,.home #clk,.home #bpen,.home #bpick,.home #bfs{display:none}.home #top{flex-wrap:nowrap}.home #ht{display:block;flex:1;font-size:1.1rem;padding-left:.4rem}.home #bmap{display:block;background:var(--melt);color:var(--ink);border-radius:.4rem;padding:.3rem .9rem}
+.home #bot{flex-wrap:nowrap}.home #ttl{order:0;flex:1 1 0}
+.map{background:var(--paper);min-height:100%;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.map>div{padding:1.2rem 1.4rem}.map h3{font-size:1.1rem;margin:.9rem 0 .4rem}.map h3:first-child{margin-top:0}
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:.5rem}
+.lv button{text-align:left;background:#ffe9b5;border-radius:.6rem;padding:.6rem .8rem;display:flex;gap:.6rem;align-items:center;font-size:1.05rem;min-height:56px}
+.lv i{font:600 1.05rem/1 Barlow,sans-serif;background:var(--ink);color:#fff;border-radius:50%;width:2rem;height:2rem;display:grid;place-items:center;flex:none}.lv .dn{background:var(--ok);color:#fff}.lv .dn i{background:#fff;color:var(--ok)}
+.side{background:var(--melt);display:flex;flex-direction:column;gap:.8rem}.pct{font:600 3.6rem/1 Barlow,sans-serif}.bar{height:1rem;border-radius:1rem;background:#fff;overflow:hidden}.bar i{display:block;height:100%;background:var(--fire)}
+input[type=text]{width:100%;min-height:48px;font:500 1.1rem 'Noto Sans TC',sans-serif;border:2px solid var(--ink);border-radius:.5rem;padding:.3rem .8rem;background:#fff;color:var(--ink)}
+.wr{display:grid;gap:.6rem;align-content:start;width:100%;height:100%;overflow:auto;padding:.8rem}.wr div{background:#ffe9b5;border-radius:.6rem;padding:.8rem 1rem}.wr button{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:800px) and (orientation:portrait){.map{grid-template-columns:1fr}.map .side{order:-1}.split.nofig .paper{display:none}.split.nofig{min-height:100%;grid-template-rows:1fr}.paper .big{font-size:1.75rem!important}.split.res .paper{height:auto;max-height:none;position:static}.split.res .wr{height:auto}.split.res .panel{order:-1}}
+</style>
+<footer id="bot"><button class="nv" id="prev">上一關</button><div id="ttl"></div><button class="nv" id="next">下一關</button></footer>
+<div id="pt" hidden><button data-c="#c8171e" style="background:#c8171e">紅</button><button data-c="#0b6fb8" style="background:#0b6fb8">藍</button><button data-c="#111111" style="background:#fff;color:#111">黑</button><button data-clr>清除</button></div>
+<aside id="note" hidden></aside><div id="toast" hidden role="status"></div>
+<dialog id="pick"><h2>抽一位醫生上台</h2><div id="pn">–</div><div class="row" style="justify-content:center;align-items:center"><button class="b w" id="pm" style="background:#eee">－</button><span>全班 <b id="ps">36</b> 人</span><button class="b w" id="pp" style="background:#eee">＋</button><button class="b f" id="pg">抽號</button><button class="b" id="px">關閉</button></div></dialog>
+<script>
+{
+const home=()=>st.mode==='h',W=(c,h)=>home()?h:c;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],stage=$('#stage');
+let cv=null,col;const PH=['報廢慘案','四大天條','符號與錐斜度','圖面找碴 PK','下課快篩'],PE=[5,20,35,47,50];
+let st={i:0,el:0,run:false,pk2:[],mode:'c',done:{},wrong:[],best:0,nm:''},snd=true,off=[],COVER=stage.innerHTML;
+const save=()=>{try{localStorage.setItem('dimER-student',JSON.stringify(st))}catch(e){}};
+const every=(f,ms)=>{const t=setInterval(f,ms);off.push(()=>clearInterval(t));return t},after=(f,ms)=>{const t=setTimeout(f,ms);off.push(()=>clearTimeout(t));return t};
+let ac;const beep=(f,t=.12,w='sine',at=0)=>{if(!snd)return;try{ac=ac||new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=w;o.frequency.value=f;g.gain.setValueAtTime(.16,s);g.gain.exponentialRampToValueAtTime(.001,s+t);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+t)}catch(e){}};
+const good=()=>[523,659,784].forEach((f,i)=>beep(f,.2,'triangle',i*.09)),bad=()=>{beep(170,.3,'sawtooth')},tick=()=>beep(880,.05);
+
+/* ---------- 製圖工具 ---------- */
+const SV=(s,vb='0 0 600 460')=>`<svg viewBox="${vb}" role="img">${s}</svg>`;
+const L=(a,b,c,d,k='o')=>`<path class="${k}" d="M${a} ${b}L${c} ${d}"/>`,Pt=(d,k='o')=>`<path class="${k}" d="${d}"/>`,C=(x,y,r,k='o')=>`<circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`;
+const AR=(x,y,deg)=>`<path class="a" d="M0 0L-19 -3.4V3.4Z" transform="translate(${x} ${y}) rotate(${deg})"/>`;
+const T=(x,y,t,rot=0,k='n',x2='')=>`<text class="${k}" text-anchor="middle" dominant-baseline="central" transform="translate(${x} ${y}) rotate(${rot})" ${x2}>${t}</text>`;
+const EX=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1])||1,u=(q[0]-p[0])/l,v=(q[1]-p[1])/l;return L(p[0]+6*u,p[1]+6*v,q[0]+10*u,q[1]+10*v,'d')};
+/* 尺度線：兩端點、數字、界線起點；o.one 單箭頭、o.f 數字位置、o.out 箭頭外移 */
+const D=(x1,y1,x2,y2,t,p1,p2,o={})=>{let a=Math.atan2(y2-y1,x2-x1)*180/Math.PI,r=a;if(r>=90)r-=180;if(r<-90)r+=180;r=+r.toFixed(2);if(r===90)r=-90;const f=o.f??.5,R=r*Math.PI/180,ux=Math.cos(a*Math.PI/180),uy=Math.sin(a*Math.PI/180),k=o.off||21;
+let s=(p1?EX(p1,[x1,y1]):'')+(p2?EX(p2,[x2,y2]):'');
+s+=o.out?L(x1-ux*34,y1-uy*34,x2+ux*34,y2+uy*34,'d')+AR(x1,y1,a)+AR(x2,y2,a+180):L(x1,y1,x2,y2,'d')+(o.one?'':AR(x1,y1,a+180))+AR(x2,y2,a);
+return s+(t===''?'':T(x1+(x2-x1)*f+Math.sin(R)*k,y1+(y2-y1)*f-Math.cos(R)*k,t,r,'n '+(o.k||''),o.at||''))};
+const PP=(cx,cy,r,g)=>[cx+r*Math.cos(g*Math.PI/180),cy-r*Math.sin(g*Math.PI/180)];
+const AC=(cx,cy,r,a,b,k='o')=>{const p=PP(cx,cy,r,a),q=PP(cx,cy,r,b);return Pt(`M${p}A${r} ${r} 0 ${b-a>180?1:0} 0 ${q}`,k)};
+const AD=(cx,cy,r,a,b)=>{const p=PP(cx,cy,r,a),q=PP(cx,cy,r,b),m=9/r*57.3;return AC(cx,cy,r,a,b,'d')+AR(...p,-(a-90)-m*-1)+AR(...q,-(b+90)-m)};
+const ASY=(x,y)=>`<path d="M${x-11} ${y+6}a11 11 0 0 1 22 0" fill="none" stroke="var(--num)" stroke-width="2.6"/>`;
+const TAP=(x,y,dir=1)=>`<path d="M${x-17*dir} ${y-11}L${x+17*dir} ${y}L${x-17*dir} ${y+11}Z" fill="none" stroke="var(--num)" stroke-width="2.6"/>`+L(x-24,y,x+24,y,'c');
+const SLO=(x,y)=>`<path d="M${x-20} ${y-7}V${y+7}H${x+20}Z" fill="none" stroke="var(--num)" stroke-width="2.6"/>`;
+const NT=(x,y,t,k='lab')=>`<text class="${k}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+const LD=(x,y,x2,y2,w=100)=>{const a=Math.atan2(y-y2,x-x2)*57.2958;return L(x,y,x2,y2,'d')+AR(x,y,a)+L(x2,y2,x2+w,y2,'d')};
+
+/* ---------- 圖庫 ---------- */
+const F={
+big:(lab,isR)=>{const cx=300,cy=215,R=125,q=PP(cx,cy,R,40),p=PP(cx,cy,R,220);return AC(cx,cy,R,-50,230)+L(...PP(cx,cy,R,-50),480,PP(cx,cy,R,-50)[1])+L(...PP(cx,cy,R,230),120,PP(cx,cy,R,230)[1])+L(150,cy,450,cy,'c')+L(cx,65,cx,350,'c')+(isR?D(cx,cy,...q,lab,0,0,{one:1}):D(...p,...q,lab,0,0,{f:.68}))},
+half:lab=>{const q=PP(300,230,120,50);return Pt('M180 400V230A120 120 0 0 1 420 230V400')+C(300,230,45)+L(150,230,450,230,'c')+L(300,80,300,420,'c')+D(300,230,...q,lab,0,0,{one:1,f:.7})},
+sph:lab=>{const q=PP(300,190,115,45),p=PP(300,190,115,225);return AC(300,190,115,-70,250)+Pt(`M${PP(300,190,115,-70)}L355 400M${PP(300,190,115,250)}L245 400`)+Pt('M245 400q28-14 55 0t55 0','d')+L(150,190,450,190,'c')+L(300,50,300,420,'c')+D(...p,...q,lab,0,0,{f:.7})},
+arc:(lab,straight)=>{const cx=300,cy=520,R=300,g=30,a=PP(cx,cy,R,90-g),b=PP(cx,cy,R,90+g),a2=PP(cx,cy,185,90-g),b2=PP(cx,cy,185,90+g);let s=AC(cx,cy,R,90-g,90+g)+L(...a,...a2)+L(...b,...b2)+AC(cx,cy,185,90-g,90+g);
+if(straight)return s+D(b[0],160,a[0],160,'',b,a)+ASY(270,138)+T(312,140,lab);
+const r=360,h=Math.asin(R*Math.sin(g*Math.PI/180)/r)*57.2958;return s+AD(cx,cy,r,90-h,90+h)+EX(a,PP(cx,cy,r,90-h))+EX(b,PP(cx,cy,r,90+h))+ASY(270,136)+T(312,140,lab)},
+cham:(mode)=>{ // 去角
+if(mode==45)return Pt('M130 110H400L440 150V290L400 330H130')+L(400,110,400,330)+Pt('M130 110q-14 55 0 110t0 110','d')+L(100,220,480,220,'c')+D(400,385,440,385,'',[400,330],[440,290],{out:1})+L(474,385,545,385,'d')+T(508,367,'2×45°');
+let s=Pt('M130 110H390L440 139V301L390 330H130')+L(390,110,390,330)+Pt('M130 110q-14 55 0 110t0 110','d')+L(100,220,480,220,'c')+D(390,390,440,390,'',[390,330],[440,301],{out:1});
+if(mode=='x')return s+L(474,390,560,390,'d')+T(517,372,'3×30°');
+const p=[390,330];return s+T(490,372,'3')+L(446,301-3.5,530,249,'d')+L(446,330,545,330,'d').replace('M446','M396')+AD(390,330,135,0,30)+T(545,292,'30°',-75)},
+sq:lab=>Pt('M70 150H270V310H70ZM370 150H530V310H370Z')+D(325,310,325,150,lab,[370,310],[370,150]),
+plate:lab=>Pt('M90 110H440L510 180V350H90Z')+C(220,230,45)+L(155,230,285,230,'c')+L(220,165,220,295,'c')+T(390,270,lab),
+slot:lab=>Pt('M90 110H510V310H90Z')+Pt('M200 160H400A50 50 0 0 1 400 260H200A50 50 0 0 1 200 160Z')+L(130,210,470,210,'c')+L(200,140,200,280,'c')+L(400,140,400,280,'c')+D(200,360,400,360,'70',[200,274],[400,274])+D(545,260,545,160,lab,[400,260],[400,160]),
+taper:(dir,lab='1:5')=>Pt('M210 175L430 125V335L210 285ZM120 200H210V260H120Z')+L(90,230,470,230,'c')+LD(300,155,345,77,130)+(dir>0?TAP(385,58,1):TAP(385,58,-1))+T(440,58,lab),
+order:(o)=>{ // 小內大外：o=由內到外的索引
+const x0=130,W=[170,230,300],V=[17,23,30],P=[[300,220],[360,170],[430,120]],Y=[275,335,395];let s=Pt('M130 50H430V120H360V170H300V220H130Z');o.forEach((k,l)=>s+=D(x0,Y[l],x0+W[k],Y[l],V[k],0,P[k],{f:.42}));return s+EX([130,220],[130,Y[2]])},
+extra:lab=>Pt('M100 120H200V170H500V320H100Z')+D(100,80,200,80,'10',[100,120],[200,120])+D(200,80,500,80,lab,0,[500,170])+D(100,385,500,385,'50',[100,320],[500,320]),
+holes:bad=>Pt('M110 110H490V310H110Z')+C(210,210,42)+C(390,210,42)+L(210,140,210,bad?280:300,'c')+L(390,140,390,bad?280:300,'c')+(bad?L(140,210,460,210,'c')+AR(210,210,180)+AR(390,210,0)+T(300,190,'40'):L(140,210,460,210,'c')+L(210,300,210,385,'d')+L(390,300,390,385,'d')+D(210,375,390,375,'40')),
+dia:lab=>Pt('M60 130H230V330H60ZM230 180H330V280H230Z')+L(40,230,350,230,'c')+Pt('M390 130H590V330H390Z')+C(490,230,50)+L(370,230,599,230,'c')+L(490,110,490,350,'c')+D(371,280,371,180,lab,[330,280],[330,180]),
+};
+
+/* ---------- 版型 ---------- */
+let root;const split=(fig,pan)=>{stage.innerHTML=`<section class="split"><div class="paper">${fig}</div><div class="panel">${pan}</div></section>`;root=stage.firstElementChild;stage.scrollTop=0;gate()};
+const TASK=new Set(['鐵水報廢慘案','大小 S 還是位置 L？','比例鐵律','認識標註七零件','練習　把數字轉正','練習　拖動尺度線','練習　調整指線角度','練習　破解註解暗號','起模大考驗','標註順序排排站','圖面大家來找碴']);
+const cur=()=>S[st.i],gate=()=>{const b=$('[data-next]',root);if(b&&home()&&TASK.has(cur().t)&&!st.done[cur().t]){b.disabled=true;b.textContent='過關後解鎖'}},win=()=>{if(!home())return;st.done[cur().t]=1;save();const b=$('[data-next]',root);if(b){b.disabled=false;b.textContent='過關！前往下一關'}};
+const paper=()=>$('.paper',root),fb=(ok,t)=>{const f=$('.fb',root);f.className='fb '+(ok?'ok':'no');f.innerHTML=t;ok?good():(bad(),f.classList.add('shake'))};
+const on=(s,f,ev='click')=>$$(s,root).forEach(e=>e.addEventListener(ev,()=>f(e)));
+const pt=(svg,e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+const NEXT='<button class="b f push" data-next>完成，前往下一關</button>';
+const keyable=()=>$$('svg [data-o],svg .tapme',root).forEach(e=>{e.setAttribute('tabindex',0);e.setAttribute('role','button');e.addEventListener('keydown',v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();e.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})});
+function cd(btn,n,end){let t=n,h;btn.onclick=()=>{clearInterval(h);t=n;btn.textContent=t+' 秒';h=every(()=>{t--;btn.textContent=t>0?t+' 秒':'時間到';t>0?t<6&&tick():(clearInterval(h),bad(),end&&end())},1000)}}
+function quiz(o){let k=0;const go=()=>{const q=o.items[k],n=o.items.length;let dead=0;
+split(q.fig?SV(q.fig):`<div class="big">${q.big}</div>`,`<div class="dots">${o.items.map((_,i)=>`<i class="${i<=k?'d':''}"></i>`).join('')}</div><h2>${q.q}</h2><div class="row ${o.ox?'ox':''}">${(o.ox?['O','X']:q.op).map((t,i)=>`<button class="opt" data-o="${i}">${o.ox?t:`<i>${o.num?i+1:'ABCD'[i]}</i><span>${t}</span>`}</button>`).join('')}</div><div class="fb" aria-live="polite"></div><div class="row push"><button class="b w" data-cd ${home()?'hidden':''}>倒數 ${o.s||10} 秒</button><button class="b f" data-nx hidden>${k<n-1?'下一題':'完成，前往下一關'}</button></div>`);
+cd($('[data-cd]',root),o.s||10);keyable();
+on('[data-o]',e=>{if(dead)return;const v=+e.dataset.o,b=$(`.opt[data-o="${v}"]`,root);if(v===q.a){dead=1;b.classList.add('ok');fb(1,q.y);if(q.after)paper().innerHTML=SV(q.after);$('[data-nx]',root).hidden=false;$('[data-cd]',root).hidden=true;o.hit&&o.hit(k)}else{b.classList.add('no');fb(0,q.n||'再想一下，這個選項不對。')}});
+$('[data-nx]',root).onclick=()=>{if(++k<n)go();else{win();move(1)}}};go()}
+
+/* ---------- 關卡 ---------- */
+const S=[];const add=(p,t,e,r,h)=>S.push({p,t,e,r,h});
+add(0,'開場',1,()=>{stage.innerHTML=COVER;$('[data-home2]').onclick=()=>{setMode('h');go(MAP())}});
+
+add(0,'鐵水報廢慘案',3,()=>{
+const base=Pt('M110 230H158V310H310V350H110Z')+Pt('M110 70H310V150H110ZM158 70V150')+Pt('M390 230H470V350H390ZM390 310H470'),ds=[D(110,405,310,405,'50',[110,350],[310,350]),D(70,350,70,230,'30',[110,350],[110,230]),D(110,190,158,190,'12',[110,230],[158,230],{off:17}),D(350,350,350,310,'10',[310,350],[310,310]),D(390,405,470,405,'20',[390,350],[470,350])];let n=0;
+split('',`<h2>鋁水已經燒到 700°C，這張圖能做木模、翻砂澆鑄嗎？</h2><svg id="mold" viewBox="0 0 400 190" style="width:100%;max-height:13rem"><path d="M20 30H380V185H20Z" fill="#c98b47"/><path d="M20 30H380V44H20Z" fill="#e0aa68"/><path id="cav" d="M185 30H215V80H260V150H140V80H185Z" fill="#5a3b22"/><clipPath id="cl"><use href="#cav"/></clipPath><rect id="mel" x="130" y="150" width="140" height="120" fill="#ff7a1c" clip-path="url(#cl)" style="transition:y 1.3s linear"/><g id="stp"></g></svg><div class="fb"></div><div class="row"><button class="b f" data-p>現在就澆鑄</button><button class="b" data-a>補上一個尺度</button></div><p id="k1" hidden><b>描述物體＝形狀（視圖）＋大小（尺度）。</b><br>尺度標註決定物件的「大小 S」與「位置 L」。</p>${NEXT}`);
+const dr=()=>{paper().innerHTML=SV(base+ds.slice(0,n).join(''))};dr();
+on('[data-a]',e=>{if(n<5){n++;tick();dr();$('#stp').innerHTML='';$('#mel').setAttribute('y',150);$('#mel').style.y='';e.textContent=n<5?`補上一個尺度（${n}/5）`:'尺度齊全';e.disabled=n>4;$('.fb',root).textContent=''}});
+on('[data-p]',()=>{const m=$('#mel');m.style.transition='none';m.style.y='150px';$('#stp').innerHTML='';void m.getBoundingClientRect();m.style.transition='';m.style.y='30px';beep(110,1.2,'triangle');after(()=>{const ok=n>4;$('#stp').innerHTML=(ok?'':'<path d="M140 95l40 12-20 14 50-6-16 22 66-20" fill="none" stroke="#241d1a" stroke-width="5"/>')+`<g transform="translate(200 105) rotate(-10)"><rect x="-90" y="-32" width="180" height="64" rx="8" fill="#fff" stroke="${ok?'#08703f':'#d1370f'}" stroke-width="6"/><text text-anchor="middle" y="15" font-size="42" font-weight="900" fill="${ok?'#08703f':'#d1370f'}">${ok?'合格':'報廢'}</text></g>`;fb(ok,ok?'有形狀、有大小，鑄件一次成功！':n?`還缺 ${5-n} 個尺度，師傅只能用猜的。整爐報廢！`:'一個數字都沒有！木模白做、砂模白搗，整爐倒掉。');if(ok){$('#k1').hidden=false;win()}},1300)})});
+
+add(0,'大小 S 還是位置 L？',4,()=>{
+const v={7:0,9:0,4:0,15:0,20:0},ans={7:'S',9:'L',4:'S',15:'S',20:'S'};
+split('',`<h2>點數字旁的圓鈕，切換大小 S 或位置 L</h2><p>右側面是基準面。五個尺度裡，只有一個在說「離基準多遠」。</p><p><b>S（Size）大小</b>：多寬、多高、多深<br><b>L（Location）位置</b>：在哪裡</p><p>直圓柱、圓錐的大小，只要標<b>直徑與高度</b>。</p><div class="fb"></div><div class="row"><button class="b" data-k>送出診斷</button></div>${NEXT}`);
+const dr=()=>{const g=(k,x,y)=>`<g class="tapme" data-v="${k}"><circle cx="${x}" cy="${y}" r="24" fill="${v[k]?(v[k]=='S'?'#0b6fb8':'#d1370f'):'#ffcb4d'}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="25" fill="${v[k]?'#fff':'#241d1a'}" font-weight="700">${v[k]||'?'}</text></g>`;
+paper().innerHTML=SV(Pt('M130 140H190V200H295V140H430V365H130Z')+L(430,140,430,365,'y')+D(190,95,295,95,'7',[190,140],[295,140])+D(295,95,430,95,'9',0,[430,140])+D(230,200,230,140,'4',0,0,{off:16})+D(490,365,490,140,'15',[430,365],[430,140])+D(130,420,430,420,'20',[130,365],[430,365])+NT(375,285,'基準面 →')+g(7,242,33)+g(9,362,33)+g(4,266,168)+g(15,530,252)+g(20,328,389));
+on('[data-v]',e=>{const k=e.dataset.v;v[k]=v[k]=='S'?'L':'S';tick();dr()});keyable()};dr();
+on('[data-k]',()=>{const w=Object.keys(ans).filter(k=>v[k]!==ans[k]);if(w.length)fb(0,`還有 ${w.length} 個要再想想。`);else{fb(1,'9 是位置尺度，其餘都是大小尺度。完整標註＝大小＋位置，缺一不可。');win()}})});
+
+add(0,'比例鐵律',5,()=>{
+split('',`<h2>大齒輪縮小畫成 1:2，數字要除以 2 嗎？</h2><div class="row"><button class="b w" data-y>要，寫 φ50</button><button class="b w" data-n>不用，寫 φ100</button></div><div class="fb"></div><p>換比例試試看，圖會變，數字呢？</p><div class="row">${[['1:2',.5],['1:1',1],['2:1',2]].map(([t,s])=>`<button class="b w" data-s="${s}" data-t="${t}">${t}</button>`).join('')}</div><p id="ms"></p>${NEXT}`);
+const dr=(s,t,ask)=>{const R=78*s,cx=300,cy=205;let d='';for(let i=0;i<16;i++){const a=i*22.5;[[a-7,.86],[a-4,1],[a+4,1],[a+7,.86]].forEach(([g,r])=>d+=(d?'L':'M')+PP(cx,cy,R*r,g))}paper().innerHTML=SV(Pt(d+'Z')+C(cx,cy,R*.3)+L(cx-R-18,cy,cx+R+18,cy,'c')+L(cx,cy-R-18,cx,cy+R+8,'c')+D(cx-R,cy+R+48,cx+R,cy+R+48,ask?'φ ?':'φ100',[cx-R,cy],[cx+R,cy])+NT(75,45,'比例 '+t));$('#ms').innerHTML=ask?'':`圖面上量到 <b>${100*s} mm</b>，標註寫 <b>φ100</b>`;$$('[data-s]',root).forEach(b=>b.classList.toggle('on',!ask&&b.dataset.t==t))};dr(.5,'1:2',1);
+on('[data-s]',e=>{tick();dr(+e.dataset.s,e.dataset.t)});on('[data-y]',()=>fb(0,'工廠照 φ50 做，齒輪只剩一半大，報廢！'));on('[data-n]',()=>{fb(1,'鐵律：圖形不管放大或縮小，數字永遠寫實物實際長度。');dr(.5,'1:2');win()})});
+
+add(1,'認識標註七零件',7,()=>{
+const N=['尺度界線','尺度線','箭頭','數字','符號','指線','註解'],M=[[490,340],[190,412],[466,412],[340,391],[14,256],[264,121],[418,42]],dn={};let s=null;
+split('',`<h2>先點名稱，再點圖上的 ?</h2><div class="row">${N.map((t,i)=>`<button class="b w" data-i="${i}">${t}</button>`).join('')}</div><div class="fb"></div>${NEXT}`);
+const dr=()=>{paper().innerHTML=SV(Pt('M90 194H170V266H90ZM170 182L362 166V294L170 278ZM362 134H394V326H362ZM394 174H490V286H394Z')+L(70,230,515,230,'c')+D(90,412,490,412,'100',[90,266],[490,286],{f:.5})+D(65,266,65,194,'φ18',[90,266],[90,194])+D(170,360,362,360,'48',[170,278],[362,326])+LD(245,175,285,65,120)+TAP(320,45)+T(370,45,'1:6')+M.map((m,i)=>dn[i]?`<g transform="translate(${[0,0,0,28,-32,30,28][i]} 0)"><rect x="${m[0]-50}" y="${m[1]-17}" width="100" height="34" rx="8" fill="#08703f"/><text x="${m[0]}" y="${m[1]}" fill="#fff" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">${N[i]}</text></g>`:`<g class="tapme" data-m="${i}"><circle cx="${m[0]}" cy="${m[1]}" r="26" fill="#fff" opacity="0"/><circle cx="${m[0]}" cy="${m[1]}" r="17" fill="#ffcb4d" stroke="#241d1a" stroke-width="2"/><text x="${m[0]}" y="${m[1]}" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="700">?</text></g>`).join(''),'-72 10 650 440');
+on('[data-m]',e=>{const i=+e.dataset.m;if(s===null)return fb(0,'先在右邊選一個名稱。');if(i===s){dn[i]=1;const b=$(`[data-i="${i}"]`,root);b.disabled=true;b.classList.remove('on');s=null;dr();fb(1,Object.keys(dn).length<7?N[i]+'，正確！':'七個零件全部到齊！標註就是由它們組成的。');if(Object.keys(dn).length>6)win()}else fb(0,`那裡不是「${N[s]}」，再找找。`)});keyable()};dr();
+on('[data-i]',e=>{s=+e.dataset.i;tick();$$('[data-i]',root).forEach(b=>b.classList.toggle('on',b===e))})});
+
+const RULE=[['界線留 1mm 空隙','尺度界線是細實線，和輪廓線之間約留 <b>1mm</b> 空隙。',()=>gap(1)],['超出尺度線 2～3mm','尺度界線要比尺度線多伸出 <b>2～3mm</b>。',()=>gap(2)],['間隔＝字高 2 倍','尺度線之間的間隔約為<b>字高的 2 倍</b>。',()=>Pt('M100 330V420H500V330')+D(100,250,500,250,'60',[100,330],[500,330])+D(100,150,500,150,'60',0,0).replace('60','100')+EX([100,250],[100,150])+EX([500,250],[500,150])+L(400,150,400,250,'y')+NT(455,208,'約 2h')],['中心線、輪廓線可兼差','<b>中心線、輪廓線</b>可以當尺度<b>界線</b>，延伸出去的部分仍用細實線。但絕對不可當尺度<b>線</b>！',()=>F.holes(0)],['近似平行時斜 60°','界線和輪廓線幾乎平行、分不清楚時，可改成與尺度線成約 <b>60°</b> 的平行斜線。',()=>Pt('M130 130H200L470 180V280L200 330H130Z')+L(100,230,500,230,'c')+EX([200,130],[280,-8+90])+EX([200,330],[280,282])+''],['箭頭 20°，長＝字高','箭頭畫在<b>尺度線</b>的兩端，夾角 <b>20°</b>，長度等於數字字高 h。',()=>`<path d="M470 230L170 177V283Z" fill="var(--dim)"/>`+L(40,230,470,230,'d')+L(470,120,470,350,'d')+D(170,350,470,350,'h',[170,283],0)+T(250,230,'20°',0,'lab','fill="#fff" style="font-size:44px"')]];
+const gap=k=>Pt('M60 330H400V430')+L(400,300,400,90,'d')+L(100,150,400,150,'d')+AR(400,150,0)+(k==1?L(400,304,400,326,'y')+NT(478,323,'約 1mm'):L(400,92,400,148,'y')+NT(480,128,'2～3mm'))+NT(500,220,'尺度界線')+NT(220,138,'尺度線')+NT(220,365,'輪廓線（粗）');
+RULE[4][2]=()=>{const t=x=>130+(x-200)*.185,x=270,y1=t(x),y2=460-y1,X=x+0;const up=[X+75,y1+43],dn=[X+75,y2+43];return Pt('M110 130H200L470 180V280L200 330H110Z')+L(80,230,500,230,'c')+EX([X,y1],[X+110,y1+190-150])+EX([X,y2],[X+110,y2+40])+'' };
+RULE[4][2]=()=>{const X=270,y1=143,y2=317,q=60,dx=130,dy=dx/Math.tan(q*Math.PI/180);return Pt('M110 130H200L470 180V280L200 330H110Z')+L(80,230,500,230,'c')+EX([X,y1],[X+dx,y1-dy])+EX([X,y2],[X+dx,y2-dy])+D(X+dx,y2-dy,X+dx,y1-dy,'',0,0)+AC(X+dx,y1-dy,55,210,270,'y')+NT(X+dx-62,y1-dy+62,'60°')};
+const rules=(h,R)=>()=>{split('',`<h2>${h}</h2><p class="fb" id="rt" style="min-height:7.4rem"></p><div class="row">${R.map((r,i)=>`<button class="b w" data-r="${i}">${r[0]}</button>`).join('')}</div>${NEXT}`);
+const sh=i=>{paper().innerHTML=SV(R[i][2]());$('#rt').innerHTML=R[i][1];$$('[data-r]',root).forEach((b,j)=>b.classList.toggle('on',i==j))};sh(0);on('[data-r]',e=>{tick();sh(+e.dataset.r)})};
+const box=Pt('M130 120H470V330H130Z');
+const RULE2=[['水平朝上','水平方向的尺度，數字<b>朝上</b>書寫。',()=>box+D(130,395,470,395,'40',[130,330],[470,330])+NT(300,440,'字頭朝上')],
+['垂直朝左','垂直方向的尺度，數字<b>朝左</b>書寫，寫在尺度線的左側。',()=>box+D(85,330,85,120,'30',[130,330],[130,120])+NT(210,232,'← 字頭朝左')],
+['線上方約 1mm','數字寫在尺度線<b>上方約 1mm</b>，尺度線<b>不可中斷</b>。',()=>D(80,250,520,250,'')+T(300,190,'40',0,'n','style="font-size:120px"')+L(410,232,410,248,'y')+NT(470,238,'約 1mm')+NT(300,300,'尺度線完整不斷開')],
+['傾斜沿線寫','傾斜方向的尺度，數字<b>沿著尺度線的方向</b>寫。',()=>Pt('M120 340V200L240 120L470 260V340Z')+D(95,163,215,83,'12',[120,200],[240,120])+D(263,82,493,222,'23',[240,120],[470,260])],
+['線條要讓路','數字和符號不可被中心線、剖面線穿過。避不開時，<b>是線要斷開</b>，不是數字。',()=>C(300,220,130)+L(140,220,460,220,'c')+L(300,60,300,380,'c')+`<rect x="-36" y="-17" width="72" height="31" fill="#fff" transform="translate(286.5 204) rotate(-40)"/>`+D(...PP(300,220,130,220),...PP(300,220,130,40),'φ31')],
+['狹窄箭頭外移','位置太窄時，箭頭移到尺度界線的<b>外側</b>，尺度線不中斷。',()=>Pt('M270 160H330V350H270Z')+D(270,110,330,110,'6',[270,160],[330,160],{out:1})],
+['連續狹窄用圓點','連續狹窄時，相鄰箭頭用<b>小圓點</b>代替，數字分<b>高低兩排</b>交錯寫。',()=>Pt('M110 340V170H200V230H235V170H270V230H330V170H365V230H460V340Z')+[110,200,235,270,330,365,460].map(x=>EX([x,x==460?230:170],[x,110])).join('')+L(110,110,460,110,'d')+AR(110,110,180)+AR(200,110,0)+AR(270,110,180)+AR(330,110,0)+AR(365,110,180)+AR(460,110,0)+`<circle class="a" cx="235" cy="110" r="5"/>`+[[155,89,18],[217,89,7],[252,62,7],[300,89,12],[347,62,7],[412,89,19]].map(t=>T(...t)).join('')]];
+const RULE3=[['小內大外','小尺度靠近圖形，大尺度排外側，<b>由小到大</b>向外排，線條才不會交叉。',()=>F.order([0,1,2])],
+['標在兩視圖之間','尺度盡量標在<b>視圖外</b>，並優先放在<b>兩個視圖之間</b>。',()=>Pt('M130 40H390V130H130ZM220 40V130M130 250H220V320H390V390H130Z')+D(130,195,220,195,'12',[130,250],[220,250])+D(445,390,445,320,'9',[390,390],[390,320])+NT(330,200,'兩視圖之間')],
+['標在實線上','尺度標在看得見的<b>輪廓線（實線）</b>上，不標在虛線上。',()=>Pt('M60 120H210V330H60Z')+L(60,190,210,190,'h')+L(60,260,210,260,'h')+L(45,225,225,225,'c')+NT(135,375,'虛線：不標')+Pt('M320 120H540V330H320Z')+C(430,225,35)+L(375,225,485,225,'c')+L(430,170,430,280,'c')+L(...PP(430,225,35,225),...PP(430,225,110,45),'d')+AR(...PP(430,225,35,225),135)+AR(...PP(430,225,35,45),-45)+T(...PP(415,210,76,45),'φ12',-45)+NT(430,375,'看得見：標這裡')],
+['不重複、不多餘','同一尺度只標一次。算得出來的就不用再標；想留著參考，要<b>加括弧</b>。',()=>F.extra('(40)')],
+['從基準面量起','先找基準面：所有尺度線<b>一起靠齊</b>的那一邊，就是基準面。',()=>Pt('M110 120H560V240H110Z')+L(110,120,110,240,'y')+NT(110,95,'基準面')+[[14,280],[26,325],[45,370],[57,415]].map(([v,y])=>C(110+v*7,180,20)+L(82+v*7,180,138+v*7,180,'c')+L(110+v*7,150,110+v*7,234,'c')+L(110+v*7,234,110+v*7,y+10,'d')+D(110,y,110+v*7,y,v)).join('')+EX([110,240],[110,415])],
+['對稱可省略','完全對稱的機件，以<b>中心線</b>為基準，可以省略位置尺度。',()=>Pt('M120 110H480V290H120Z')+C(200,200,30)+C(400,200,30)+L(150,200,450,200,'c')+L(300,80,300,306,'c')+L(200,155,200,284,'c')+L(400,155,400,284,'c')+L(200,284,200,355,'d')+L(400,284,400,355,'d')+D(200,345,400,345,'20')+D(120,400,480,400,'36',[120,290],[480,290])]];
+const RULE4=[['特有註解','畫不出來、標不出來的，用文字寫，叫註解。只說明<b>某一處</b>，用指線引出，是<b>特有註解</b>。',()=>F.taper(1)+NT(300,390,'只說明這個錐面')],
+['一般註解','整張圖<b>共用</b>的說明，寫在視圖或標題欄附近，是<b>一般註解</b>，不用指線。',()=>Pt('M160 90H440A30 30 0 0 1 470 120V280A30 30 0 0 1 440 310H160A30 30 0 0 1 130 280V120A30 30 0 0 1 160 90Z')+C(300,200,50)+L(235,200,365,200,'c')+L(300,135,300,265,'c')+T(300,375,'圓角均為 R5')],
+['夾角 45° 或 60°','指線是細實線，和水平線成約 <b>45° 或 60°</b>。指示端有箭頭，尾端是水平線，註解寫在上方。',()=>{const p=PP(90,340,230,45),q=PP(370,340,210,60);return L(90,340,230,340,'d')+LD(90,340,...p,80)+AC(90,340,75,0,45,'y')+NT(205,315,'45°')+L(370,340,500,340,'d')+LD(370,340,...q,80)+AC(370,340,75,0,60,'y')+NT(485,305,'60°')}],
+['不可標尺度','指線只能帶註解，<b>不可</b>用來標尺度，也不可代替尺度線。',()=>Pt('M130 190H470V320H130Z')+LD(280,190,335,95,70)+T(370,74,'50')+`<path class="y" d="M440 55l50 50m0-50l-50 50"/>`+D(130,385,470,385,'50',[130,320],[470,320])+NT(300,430,'要用尺度線標')],
+['括弧 (50)','數字加括弧，代表<b>參考尺度</b>。',()=>Pt('M130 110H470V200H270V310H130Z')+D(130,360,270,360,'30',[130,310],[270,310])+D(270,360,470,360,'(50)',0,[470,200])+D(130,415,470,415,'80',0,0)+EX([130,360],[130,415])+EX([470,360],[470,415])],
+['底線 40','數字下面加一條橫線，代表這個尺度<b>未按比例</b>繪製。',()=>Pt('M90 180H150V260H90ZM150 140H400V300H150ZM400 170H510V270H400Z')+L(70,220,530,220,'c')+D(150,365,400,365,'40',[150,300],[400,300],{at:'text-decoration="underline"',off:24})]];
+add(1,'天條一　線條分身術',8,rules('天條一：線條分身術',RULE));
+add(1,'天條二　數字看左上',9.5,rules('天條二：數字看左上',RULE2));
+add(1,'天條三　小內大外排隊',11,rules('天條三：小內大外排隊',RULE3));
+add(1,'天條四　指線只講悄悄話',12.5,rules('天條四：指線只講悄悄話',RULE4));
+
+add(1,'練習　O／X 快問',14,()=>quiz({ox:1,s:5,items:[
+{q:'中心線可以當尺度界線？',fig:F.holes(0),a:0,y:'可以！中心線、輪廓線都能兼差當界線。',n:'想想兩孔中心距怎麼標的。'},
+{q:'輪廓線可以當尺度線？',fig:Pt('M130 110H470V340H130Z')+AR(130,340,180)+AR(470,340,0)+T(300,362,'50'),a:1,y:'不行！尺度線只能專任，要另外畫細實線。',after:Pt('M130 110H470V340H130Z')+D(130,395,470,395,'50',[130,340],[470,340])},
+{q:'中心線延伸當界線時，延伸段要用粗實線？',big:'粗實線？<br>細實線？',a:1,y:'延伸部分仍然是細實線。'},
+{q:'箭頭要畫在尺度界線的兩端？',fig:gap(0).replace(/<path class="y"[^>]*>.*?<\/text>/,''),a:1,y:'陷阱題！箭頭畫在「尺度線」兩端，尖端碰到界線。'},
+{q:'標註尺度時需要用到割面線？',big:'割面線<br>用得到嗎？',a:1,y:'完全用不到，割面線是剖視圖才用的。'}]}));
+
+add(1,'練習　把數字轉正',15,()=>{
+const q=[{t:'40',x:270,y:400,v:0,r:2,s:1},{t:'30',x:85,y:215,v:1,r:1,s:0},{t:'25',x:210,y:75,v:0,r:0,s:1},{t:'18',x:475,y:260,v:1,r:0,s:1}];let k=0;
+split('',`<h2>四個數字都生病了，把它們轉正</h2><p>點圖上的數字，再按下面的按鈕。</p><div class="row"><button class="b f" data-r>轉 90°</button><button class="b" data-s>換到線的另一側</button></div><div class="fb"></div><p><b>水平朝上、垂直朝左</b>，寫在尺度線上方約 1mm。尺度線不可中斷；數字被中心線或剖面線穿過時，是線要斷開讓路。</p><button class="b" data-k>送出診斷</button>${NEXT}`);
+const dr=()=>{paper().innerHTML=SV(Pt('M120 120H300V190H420V330H120Z')+D(120,400,420,400,'',[120,330],[420,330])+D(85,330,85,120,'',[120,330],[120,120])+D(120,75,300,75,'',[120,120],[300,120])+D(475,330,475,190,'',[420,330],[420,190])+q.map((n,i)=>{const o=n.s?21:-21,x=n.v?n.x+o:n.x,y=n.v?n.y:n.y+o;return`<g class="tapme" data-q="${i}"><circle cx="${x}" cy="${y}" r="${i==k?20:19}" fill="${i==k?'#ffcb4d':'#fff3cf'}"/>${T(x,y,n.t,n.r*90)}</g>`}).join(''));on('[data-q]',e=>{k=+e.dataset.q;tick();dr()});keyable()};dr();
+on('[data-r]',()=>{q[k].r=(q[k].r+1)%4;tick();dr()});on('[data-s]',()=>{q[k].s^=1;tick();dr()});
+on('[data-k]',()=>{const w=q.filter(n=>n.s||n.r!==(n.v?3:0));if(w.length)fb(0,`還有 ${w.length} 個數字沒治好：${w.map(n=>n.t).join('、')}`);else{fb(1,'全部康復！歪著頭往左看，垂直的數字剛好是正的。');win()}})});
+
+add(1,'練習　拖動尺度線',16,()=>{
+let o=[2,0,1];const Y=[275,335,395],W=[170,230,300],V=[17,23,30],P=[[300,220],[360,170],[430,120]];
+split('',`<h2>用手指拖動尺度線，排到不打架</h2><p>線條交叉的地方會冒出紅圈。</p><div class="fb"></div><ul><li>小尺度靠近圖形，大尺度排外面</li><li>優先標在視圖外、兩視圖之間</li><li>標在看得見的實線上，不標虛線</li><li>同一尺度不重複、不多餘</li></ul>${NEXT}`);
+const dr=(dk=-1,dy=0)=>{const y=o.reduce((a,k,l)=>(a[k]=k===dk?dy:Y[l],a),[]);let s=Pt('M130 50H430V120H360V170H300V220H130Z')+EX([130,220],[130,Math.max(...y)]);
+[0,1,2].forEach(k=>s+=`<g data-d="${k}" style="cursor:grab;touch-action:none"><rect x="100" y="${y[k]-28}" width="${W[k]+60}" height="50" rx="8" fill="${k===dk?'#ffcb4d':'#fff'}" fill-opacity="${k===dk?.6:0}"/>${D(130,y[k],130+W[k],y[k],V[k],0,P[k],{f:.42})}</g>`);let n=0;
+[0,1,2].forEach(a=>[0,1,2].forEach(b=>{if(W[b]>W[a]&&y[b]<y[a]){n++;s+=`<circle cx="${130+W[a]}" cy="${y[b]}" r="17" fill="none" stroke="#d1370f" stroke-width="5" pointer-events="none"/>`}}));
+let sv=$('svg',paper());if(!sv){paper().innerHTML=SV('');sv=$('svg',paper());bind(sv)}sv.innerHTML=s;return n};
+const bind=sv=>{let k=-1,g=0;sv.style.touchAction='none';sv.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-d]');if(!t)return;k=+t.dataset.d;g=pt(sv,e)[1]-Y[o.indexOf(k)];sv.setPointerCapture(e.pointerId);dr(k,Y[o.indexOf(k)])});
+sv.addEventListener('pointermove',e=>{if(k<0)return;const y=Math.max(255,Math.min(415,pt(sv,e)[1]-g));const l=y<305?0:y<365?1:2,c=o.indexOf(k);if(l!==c){o.splice(c,1);o.splice(l,0,k);tick()}dr(k,y)});
+const up=()=>{if(k<0)return;k=-1;const n=dr();if(n)fb(0,`還有 ${n} 處線條交叉。`);else{fb(1,'小內大外，一條都沒撞到！');win()}};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up)};dr()});
+
+const face=(x,y,l,i)=>`<g class="tapme" data-o="${i}"><circle cx="${x}" cy="${y}" r="25" fill="#ffcb4d" stroke="#241d1a" stroke-width="2"/><text x="${x}" y="${y}" font-size="25" font-weight="700" text-anchor="middle" dominant-baseline="central">${l}</text></g>`;
+const step4=k=>Pt('M110 100H170V320H110ZM170 135H280V285H170ZM280 160H430V260H280Z')+L(85,210,460,210,'c')+D(280,350,430,350,'',[280,285],[430,260])+D(170,390,430,390,'',[170,320],0)+D(110,430,430,430,'',[110,320],0)+EX([430,350],[430,430])+face(50,160,'B',1)+face(210,60,'C',2)+L(195,80,172,112,'d')+face(330,90,'D',3)+L(315,110,283,147,'d')+face(500,170,'A',0)+L(477,180,434,195,'d')+L(75,165,107,175,'d')+(k?L(430,160,430,260,'y'):'');
+const tee=k=>Pt('M150 100H410V140H370V340H190V140H150Z')+C(260,230,42)+L(200,230,325,230,'c')+L(260,170,260,290,'c')+D(445,140,445,100,'',[410,140],[410,100])+D(490,230,490,100,'',[330,230],0)+D(535,340,535,100,'',[370,340],0)+EX([445,100],[535,100])+face(105,120,'A',0)+face(140,240,'B',1)+face(280,395,'C',2)+face(280,50,'D',3)+(k?L(150,100,410,100,'y'):'');
+const sym=k=>Pt('M150 160H250V220H350V160H450V380H150Z')+L(300,130,300,410,'c')+D(150,60,450,60,'A',[150,110],[450,110])+(k?'':D(150,110,250,110,'B',[150,160],0))+D(250,110,350,110,'C',[250,160],[350,160],{f:.75})+D(400,220,400,160,'D',[350,220],0)+D(105,380,105,160,'E',[150,380],[150,160]);
+add(1,'練習　找出基準面',17,()=>quiz({s:15,items:[
+{q:'哪一面是長度的基準面？',fig:step4(),after:step4(1),op:['A 面','B 面','C 面','D 面'],a:0,y:'三條尺度線都從 A 面出發，靠齊的那邊就是基準面。',n:'看三條尺度線在哪一側對齊？'},
+{q:'哪一面是高度的基準面？',fig:tee(),after:tee(1),op:['A 面','B 面','C 面','D 面'],a:3,y:'三條垂直尺度都從頂面 D 量下來。',n:'看三條尺度線在上面還是下面對齊？'},
+{q:'左右對稱，以中心線為基準，哪個尺度可以省略？',fig:sym(),after:sym(1),op:['A','B','C','E'],a:1,y:'對稱福利！B 是位置尺度，由 A、C 就能推出來，可省略。',n:'哪一個可以從別的尺度推算出來？'}]}));
+
+add(1,'練習　調整指線角度',18.5,()=>{
+split('',`<h2>把指線調到合格角度</h2><label for="ang">與水平線夾角 <b id="av"></b></label><input type="range" id="ang" min="10" max="90" value="20"><div class="fb"></div><ul><li>指線用<b>細實線</b>，與水平成約 45° 或 60°</li><li>指示端有箭頭，尾端是水平線，註解寫在上方</li><li>只能帶註解，<b>不可</b>用來標尺度或代替尺度線</li></ul>${NEXT}`);
+const r=$('#ang');let last='';const dr=()=>{const a=+r.value,q=PP(235,196,150,a);$('#av').textContent=a+'°';paper().innerHTML=SV(Pt('M90 250H150V350H90ZM150 180L330 225V375L150 420ZM330 260H480V340H330Z')+L(65,300,510,300,'c')+LD(235,201,q[0],q[1],140)+TAP(q[0]+45,q[1]-20)+T(q[0]+100,q[1]-20,'1:4'));const ok=[45,60].find(g=>Math.abs(a-g)<3),k=ok||'x';if(k!==last){last=k;const f=$('.fb',root);if(ok){fb(1,`約 ${ok}°，合格！`);win()}else{f.className='fb';f.textContent='再調一下，找到兩個標準角度。'}}};r.oninput=dr;dr()});
+
+add(1,'練習　破解註解暗號',20,()=>{
+const B=['參考尺度','未按比例尺度','一般註解','特有註解'],K=[['(50)',0],['<u>40</u>',1],['圓角均為 R5',2],['指線指著錐面，寫 ▷ 1:4',3],['公差 ±0.25',2],['(R8)',0]];let s=null,n=0;
+split(`<div style="width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:.6rem">${B.map((b,i)=>`<button data-b="${i}" style="background:#f6ece4;border-radius:.8rem;font-size:1.5rem;font-weight:900;display:flex;flex-direction:column;align-items:center;padding:1rem;gap:.6rem">${b}<span class="row" style="justify-content:center"></span></button>`).join('')}</div>`,`<h2>先點卡片，再點它的家</h2><div class="row">${K.map((k,i)=>`<button class="b w" data-c="${i}" style="font-size:1.4rem">${k[0]}</button>`).join('')}</div><div class="fb"></div><p>註解：不能用視圖或尺度表達時，改用文字。<br>只指一處＝<b>特有註解</b>；整張圖共用＝<b>一般註解</b>。</p>${NEXT}`);
+on('[data-c]',e=>{s=e;tick();$$('[data-c]',root).forEach(b=>b.classList.toggle('on',b===e))});
+on('[data-b]',e=>{if(!s)return fb(0,'先在右邊選一張卡片。');const k=K[+s.dataset.c];if(k[1]==+e.dataset.b){const x=s;s=null;x.remove();e.querySelector('span').insertAdjacentHTML('beforeend',`<span class="b f" style="font-size:1.2rem">${k[0]}</span>`);fb(1,++n<6?'答對了！':'暗號全部破解！');if(n>5)win()}else fb(0,`不是「${B[+e.dataset.b]}」，再想想。`)})});
+
+const SY=[['φ','直徑','全圓或大於半圓標直徑，φ 寫在數字<b>前面</b>。全圓優先標在<b>非圓形</b>的視圖。','寫成 20φ、省略 φ，都是錯的。',()=>F.dia('φ20')],['R','半徑','小於半圓標半徑（剛好半圓標 φ 或 R 都可以）。單箭頭指圓弧，尺度線<b>對準圓心</b>。','沒對準圓心必錯；半徑太大而轉折時，數字寫在帶箭頭那一段。',()=>F.half('R23')],['Sφ','球面','球面直徑寫 Sφ30，球面半徑寫 SR60，<b>S 永遠排最前面</b>。','φS10、球φ30、Bφ30 全部錯。',()=>F.sph('Sφ30')],['⌒','弧長','尺度線是<b>同心圓弧</b>。單一弧、圓心角小於 90° 時，兩條界線互相平行；否則用半徑的延長線。','尺度線絕不可畫成直線。角度的尺度線也是圓弧。',()=>F.arc('36')],['2×45°','去角','45° 去角可簡寫成「寬度×45°」。','3×30° 是錯的！不是 45° 就要把寬度和角度分開標。',()=>F.cham(45)],['□','方形','正方形只標一邊，數字前加 □，標在看得到方形的視圖上。','□ 寫在數字前面，不必標兩邊。',()=>F.sq('□20')],['t','板厚','板料厚度在數字前加 t，寫在視圖內或外的適當位置。','t3 是厚 3mm，不必再畫側視圖來標。',()=>F.plate('t3')],['凹槽','半圓凸緣與凹槽','只標「相距寬度」，不標半徑。','同時標寬度和 R 就是多餘尺度，除非加括弧當參考，例如 (R8)。',()=>F.slot('16')]];
+add(2,'符號通關速查表',24,()=>{
+split('',`<h2>點符號，看規則和陷阱</h2><div class="row">${SY.map((s,i)=>`<button class="b w" data-y="${i}" style="font-size:1.45rem;flex:1 1 21%;padding:.8rem .3rem">${s[0]}</button>`).join('')}</div><div id="sy"></div>${NEXT}`);
+const sh=i=>{const s=SY[i];paper().innerHTML=SV(s[4]());$('#sy').innerHTML=`<h2 style="margin-bottom:.5rem">${s[1]}</h2><p>${s[2]}</p><p class="fb no" style="margin-top:.8rem">陷阱：${s[3]}</p>`;$$('[data-y]',root).forEach((b,j)=>b.classList.toggle('on',i==j))};sh(0);on('[data-y]',e=>{tick();sh(+e.dataset.y)})});
+
+add(2,'符號密室',27,()=>quiz({s:15,items:[
+{q:'第 1 道鎖：球面直徑 30，問號要寫？',fig:F.sph('?'),op:['φS30','Sφ30','球φ30','Bφ30'],a:1,y:'S 永遠站最前面。',after:F.sph('Sφ30')},
+{q:'第 2 道鎖：這段圓弧半徑是 16，該怎麼標？',fig:F.big('?',0),op:['R16','16R','φ32','32φ'],a:2,y:'大於半圓一定標直徑，16×2＝φ32。',n:'它比半圓大還是小？符號要寫哪一邊？',after:F.big('φ32',0)},
+{q:'第 3 道鎖：去角寬 3mm、30°，怎麼標？',fig:Pt('M130 110H390L440 139V301L390 330H130')+L(390,110,390,330)+Pt('M130 110q-14 55 0 110t0 110','d')+L(100,220,480,220,'c'),op:['3×30°','30°×3','C3','3 和 30° 分開標'],a:3,y:'只有 45° 才能用乘號簡寫。',after:F.cham(30)},
+{q:'第 4 道鎖：正方形邊長 20，標一次就好，寫？',fig:F.sq('?'),op:['20×20×20','□20','20□','φ20'],a:1,y:'方形符號加在數字前面。',after:F.sq('□20')},
+{q:'第 5 道鎖：t3 代表什麼？',fig:F.plate('t3'),op:['3 個孔','錐度 3','板厚 3mm','第 3 張圖'],a:2,y:'t 是 thickness，板厚 3mm。'},
+{q:'第 6 道鎖：半圓凹槽寬 16，正確標法是？',fig:F.slot('?'),op:['標寬度 16，再標 R8','只標 R8','標 φ16','只標寬度 16'],a:3,y:'標相距寬度就夠了，再標實半徑就是多餘尺度。',after:F.slot('16')}]}));
+
+add(2,'起模大考驗',29,()=>{
+let k=0,busy=0;const O=[['直壁',0],['小斜度',12],['大斜度',30]];
+split('',`<h2>木模要怎麼做，才拔得出來？</h2><div class="row">${O.map((o,i)=>`<button class="b w" data-k="${i}">${o[0]}</button>`).join('')}</div><button class="b f" data-g>起模！</button><div class="fb"></div><p><b>斜度</b>：單邊傾斜，如拔模面、帶頭鍵<br><b>錐度</b>：兩邊對稱傾斜，如圓錐形澆口杯</p><p style="font-size:.95rem">示意圖，斜度已誇大。</p>${NEXT}`);
+const dr=()=>{const g=O[k][1],p=`M200 200H400L${400-g} 370H${200+g}Z`;paper().innerHTML=SV(`<path d="M56 200H544V446H56Z" fill="#cf9550"/><path d="M56 200H544V216H56Z" fill="#e4b478"/><path d="${p}" fill="#6b4524"/><g id="chk" fill="#b67c39"></g><g id="wd" style="transition:transform 1.4s ease-in"><path d="${p}" fill="#f0cf8f" stroke="#8b5a22" stroke-width="4"/><path d="M230 240H370M235 290H365M240 335H360" stroke="#c9954b" stroke-width="3"/><path d="M290 200V160H310V200" fill="#55483f"/></g><path d="M40 190H56V446H544V190H560V460H40Z" fill="#55483f"/>`);$$('[data-k]',root).forEach((b,i)=>b.classList.toggle('on',i==k))};dr();
+on('[data-k]',e=>{if(busy)return;k=+e.dataset.k;tick();dr()});on('[data-g]',()=>{if(busy)return;busy=1;dr();void $('#wd').getBoundingClientRect();$('#wd').style.transform='translateY(-190px)';if(!k)after(()=>{$('#chk').innerHTML='<path d="M200 214L250 250L212 300L262 345L200 372ZM400 214L352 260L392 310L345 350L400 372ZM215 372L260 338L300 360L345 330L385 372Z"/>';$('svg',paper()).classList.add('shake');bad()},600);after(()=>{busy=0;if(k)win();k?fb(1,'順利起模，砂型完整！這就是拔模斜度的用途。'):fb(0,'砂型崩了！直壁一路摩擦，砂被整片帶起來。')},1450)})});
+
+add(2,'錐度與斜度計算機',31,()=>{
+let m=0;split('',`<div class="row"><button class="b w" data-m="0">錐度（圓錐）</button><button class="b w" data-m="1">斜度（拔模）</button></div><div><label for="s1"><span id="l1"></span> <b id="v1"></b></label><input type="range" id="s1" min="12" max="40" value="25"><label for="s2"><span id="l2"></span> <b id="v2"></b></label><input type="range" id="s2" min="5" max="39" value="15"><label for="s3">長度 L <b id="v3"></b></label><input type="range" id="s3" min="20" max="100" step="5" value="50"></div><p class="fb" id="fm" style="font-size:1.35rem"></p><p>符號<b>尖端永遠朝右</b>。莫氏錐度寫代號，例如 ▷ MT3。</p>${NEXT}`);
+const a=$('#s1'),b=$('#s2'),c=$('#s3');const dr=()=>{let H=+a.value,h=+b.value,l=+c.value;if(h>=H){h=H-1;b.value=h}const k=5,w=l*3.4,x=300-w/2,y=225,n=['D','d'],t=['H','h'],q=m?t:n;$('#l1').textContent=m?'大端高 H':'大徑 D';$('#l2').textContent=m?'小端高 h':'小徑 d';$('#v1').textContent=H;$('#v2').textContent=h;$('#v3').textContent=l;const r=+(l/(H-h)).toFixed(1),A=H*k,B=h*k,bt=310;
+const Y=m?[bt-A,bt,bt-B,bt]:[y-A/2,y+A/2,y-B/2,y+B/2];
+paper().innerHTML=SV(Pt(`M${x} ${Y[0]}L${x+w} ${Y[2]}V${Y[3]}L${x} ${Y[1]}Z`)+(m?'':L(x-22,y,x+w+12,y,'c'))+D(x-45,Y[1],x-45,Y[0],(m?'':'φ')+H,[x,Y[1]],[x,Y[0]],{f:m?.5:.75})+D(x+w+50,Y[3],x+w+50,Y[2],(m?'':'φ')+h,[x+w,Y[3]],[x+w,Y[2]],{f:m?.5:B<70?.5:.8,out:B<45})+D(x,Math.max(Y[1],Y[3])+60,x+w,Math.max(Y[1],Y[3])+60,l,[x,Y[1]],[x+w,Y[3]])+LD(x+w/2,(Y[0]+Y[2])/2,x+w/2+45,(Y[0]+Y[2])/2-78,140)+(m?SLO:TAP)(x+w/2+85,(Y[0]+Y[2])/2-98)+T(x+w/2+145,(Y[0]+Y[2])/2-98,'1:'+r));
+$('#fm').innerHTML=`${m?'斜度':'錐度'} ＝ (${q[0]} − ${q[1]}) ÷ L<br>＝ (${H} − ${h}) ÷ ${l} ＝ 1:${r}${Number.isInteger(l/(H-h)*10)?'':'（約）'}`;$$('[data-m]',root).forEach((e,i)=>e.classList.toggle('on',i==m))};
+[a,b,c].forEach(e=>e.oninput=dr);on('[data-m]',e=>{m=+e.dataset.m;a.value=m?15:25;b.value=m?10:15;c.value=m?100:50;tick();dr()});dr()});
+
+add(2,'白板心算搶答',33,()=>{const f=(a,b,l,r,m)=>(m?Pt('M130 130L470 170V310H130Z'):Pt('M130 120L470 170V290L130 340Z')+L(105,230,485,230,'c'))+D(85,m?310:340,85,m?130:120,a,[130,m?310:340],[130,m?130:120],{f:m?.5:.7})+D(525,m?310:290,525,170,b,[470,m?310:290],[470,170],{f:m?.5:.7})+D(130,400,470,400,l,[130,m?310:340],[470,m?310:290])+LD(300,m?150:145,345,67,130)+(m?SLO(385,47):TAP(385,47))+T(445,47,r);
+quiz({s:30,items:[{q:'錐度 1:5，長 50，大徑 25，小徑是多少？',fig:f('φ25','φ?','50','1:5'),op:['5 mm','10 mm','15 mm','20 mm'],a:2,y:'(25 − d) ÷ 50 ＝ 1/5<br>25 − d ＝ 10，d ＝ 15 mm',n:'先算兩端直徑差：50 × 1/5 是多少？'},
+{q:'帶頭鍵長 100，大端高 15，小端高 10，斜度是多少？',fig:f('15','10','100','?',1),op:['1/4','1/20','1/30','1/10'],a:1,y:'(15 − 10) ÷ 100 ＝ 5/100 ＝ 1/20',n:'(H − h) ÷ L，再約分。'},
+{q:'截圓錐長 100，兩端直徑差 2.5，錐度是多少？',fig:f('φD','φd','100','?'),op:['1/20','1/25','1/30','1/40'],a:3,y:'2.5 ÷ 100 ＝ 1/40',n:'100 裡面有幾個 2.5？'},
+{q:'大徑 32，小徑 28，錐度 1/16，錐體多長？',fig:f('φ32','φ28','?','1:16'),op:['128 mm','64 mm','32 mm','16 mm'],a:1,y:'(32 − 28) ÷ L ＝ 1/16<br>L ＝ 4 × 16 ＝ 64 mm',n:'直徑差 4，每差 1 要走 16。'}]})});
+
+const cr=p=>{let d='M'+p[0];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c}`}return d};
+const CV=[['曲線法','曲線由圓弧組成：標各圓弧<b>半徑</b>，再定出<b>圓心</b>位置。',()=>{const q=PP(210,230,120,130),r=PP(420,230,60,50),k=Math.acos(60/210)*57.3;return[AC(210,230,120,k,360-k)+AC(420,230,60,-k,k)+L(...PP(210,230,120,k),...PP(420,230,60,k))+L(...PP(210,230,120,-k),...PP(420,230,60,-k))+L(70,230,510,230,'c')+L(210,90,210,380,'c')+L(420,150,420,380,'c'),D(210,230,...q,'R30',0,0,{one:1}),D(420,230,...r,'R15',0,0,{one:1,off:16}),D(210,410,420,410,'50',[210,374],[420,374])]}],
+['坐標軸線法','先標各處高低，再<b>以一端為基準</b>，全部從同一邊量起。',()=>{const X=[134,126,114,88,66,42,24,0],H=[5,12,20,22,20,15,11,3],x=v=>510-v*3.1,y=h=>430-h*3.4;return[Pt(cr(X.map((v,i)=>[x(v),y(H[i])])))+Pt(`M${x(134)} ${y(5)}V430H510V${y(3)}`),X.slice(1,7).map((v,i)=>L(x(v),430,x(v),y(H[i+1]),'d')+AR(x(v),y(H[i+1]),-90)+AR(x(v),430,90)+(i?'':L(x(v),430,x(v),456,'d'))+T(x(v)-12,i?y(H[i+1]/2):446,H[i+1],-90,'n','style="font-size:19px"')).join(''),...[24,42,66,88,114,126,134].map((v,i)=>{const Y=318-i*42;return L(510,Y+42>318?412:Y+42,510,Y-8,'d')+L(x(v),y(H[X.indexOf(v)])-6,x(v),Y-8,'d')+D(x(v),Y,510,Y,v,0,0,{off:16})})]}],
+['支距法','先標各處大小，再標<b>相鄰的間隔</b>，像量把手一節一節量。',()=>{const G=[16,12,14,14,14,12,14,13],R=[24,21,20,22,28,32,34,30];let v=0;const X=G.map(g=>150+(v+=g)*3.2),e=150+120*3.2,y=(r,s)=>200+s*r*2.6;const up=s=>cr([[150,200+s*82],...X.map((x,i)=>[x,y(R[i],s)]),[e-3,200+s*28],[e,200]]);return[Pt('M60 118H150V282H60M150 118V282')+Pt(up(-1))+Pt(up(1))+L(40,200,570,200,'c'),X.map((x,i)=>L(x,y(R[i],1),x,y(R[i],-1),'d')+AR(x,y(R[i],-1),-90)+AR(x,y(R[i],1),90)+T(x-11,200,'φ'+R[i],-90,'n','style="font-size:18px" paint-order="stroke" stroke="#fff" stroke-width="4"')).join(''),...[150,...X].map((x,i,a)=>{const n=a[i+1]??e;return D(x,345,n,345,'',[x,i?y(R[i-1],1):282],i==8?[e,205]:0)+T((x+n)/2,329,[...G,11][i],0,'n','style="font-size:20px"')})]}]];
+add(2,'不規則曲線三法',34,()=>{
+let t=0,h;split('',`<h2>彎彎曲曲怎麼標？</h2><div class="row">${CV.map((c,i)=>`<button class="b w" data-c="${i}">${c[0]}</button>`).join('')}</div><p id="ct2" class="fb"></p><button class="b" data-g>一步一步標</button>${NEXT}`);
+const dr=n=>{paper().innerHTML=SV(CV[t][2]().slice(0,n).join(''))},sh=()=>{clearInterval(h);dr(99);$('#ct2').innerHTML=CV[t][1];$$('[data-c]',root).forEach((b,i)=>b.classList.toggle('on',i==t))};sh();on('[data-c]',e=>{t=+e.dataset.c;tick();sh()});on('[data-g]',()=>{clearInterval(h);let n=1,m=CV[t][2]().length;dr(1);h=every(()=>{dr(++n);tick();if(n>=m)clearInterval(h)},600)})});
+
+add(2,'標註順序排排站',35,()=>{
+const N=['選基準面、基準線','決定大小尺度 S','決定位置尺度 L','畫線、箭頭、填數字','加註解、校核全圖'],mix=[3,1,4,0,2];let k=0;
+const b=Pt('M130 100H470V320H130Z')+C(250,210,50)+L(175,210,325,210,'c')+L(250,135,250,285,'c'),bd=(x,y,t)=>`<circle cx="${x}" cy="${y}" r="20" fill="${t=='S'?'#0b6fb8':'#d1370f'}"/><text x="${x}" y="${y}" fill="#fff" font-size="24" font-weight="700" text-anchor="middle" dominant-baseline="central">${t}</text>`;
+const q=PP(250,210,50,45),p=PP(250,210,50,225),full=D(130,425,470,425,'85',0,[470,320])+D(130,375,250,375,'30',[130,320],[250,285])+EX([130,375],[130,425])+D(530,320,530,100,'55',[470,320],[470,100])+D(90,320,90,210,'27',[130,320],[175,210])+L(...p,395,65,'d')+AR(...p,135)+AR(...q,-45)+T(367,68,'φ25',-45);
+const ly=[()=>b,()=>b+L(130,100,130,320,'y')+L(130,320,470,320,'y')+NT(300,350,'基準面'),()=>b+bd(300,70,'S')+bd(505,210,'S')+bd(330,140,'S'),()=>b+bd(300,70,'S')+bd(505,210,'S')+bd(330,140,'S')+bd(190,355,'L')+bd(95,265,'L'),()=>b+full,()=>b+full+`<g transform="translate(400 215) rotate(-10)"><rect x="-55" y="-25" width="110" height="50" rx="7" fill="#fff" stroke="#08703f" stroke-width="5"/><text text-anchor="middle" y="10" font-size="28" font-weight="900" fill="#08703f">合格</text></g>`];
+split(SV(ly[0]()),`<h2>依正確順序點卡片</h2><div class="row">${mix.map(i=>`<button class="opt" data-s="${i}"><i>?</i><span>${N[i]}</span></button>`).join('')}</div><div class="fb"></div>${NEXT}`);
+on('[data-s]',e=>{const i=+e.dataset.s;if(i<k)return;if(i===k){k++;e.classList.add('ok');$('i',e).textContent=k;paper().innerHTML=SV(ly[k]());fb(1,k<5?'對！下一步？':'五步到位，這張圖可以進廠了。');if(k>4)win()}else fb(0,k?'還沒輪到它，再想想。':'還沒輪到它。第一步要先決定「從哪裡量起」。')})});
+
+const PK=[['兩孔中心距 40，這樣標對嗎？',()=>F.holes(1),()=>F.holes(0),[300,210,110],'違反天條一：中心線、輪廓線只能當界線，絕對不可當尺度線。','另外畫一條細實線當尺度線。','測驗 Q3、評量 Q9'],
+['圓弧半徑 16，標成 R16','big',0,[350,165,75],'大於半圓必須標直徑，不能標半徑。','改成 φ32。','測驗 Q7、Q16，評量 Q30、Q54'],
+['去角寬 3mm、角度 30°',()=>F.cham('x'),()=>F.cham(30),[500,380,90],'只有 45° 才能寫成「寬×45°」。','寬度 3 與角度 30° 分開標。','測驗 Q22、評量 Q46'],
+['球面直徑 10',()=>F.sph('φS10'),()=>F.sph('Sφ10'),[335,145,75],'球面符號 S 一定站在最前面。','改成 Sφ10。寫「球φ30」也不行，要寫 Sφ30。','測驗 Q14、評量 Q24、Q57'],
+['圓心角 60° 的弧長',()=>F.arc('30',1),()=>F.arc('30'),[300,155,165],'弧長的尺度線永遠是同心圓弧，互相平行的只有界線。','把直線改成同心圓弧。','測驗 Q20、評量 Q22、Q26'],
+['錐度 1:5 的標註',()=>F.taper(-1),()=>F.taper(1),[400,62,75],'不管工件怎麼擺，錐度與斜度符號的尖端永遠指向右方。','把三角形轉向右。','測驗 Q15、評量 Q19、Q32'],
+['同一側的三個長度',()=>F.order([2,0,1]),()=>F.order([0,1,2]),[280,325,190,100],'違反天條三：尺度要由小到大往外排，小排內、大排外。','17 放最內側，30 放最外側。','測驗 Q9、評量 Q23、Q33'],
+['總長 50、左段 10、右段 40',()=>F.extra('40'),()=>F.extra('(40)'),[350,82,130],'三個都標就多餘了，40 可以由 50 − 10 算出來。','刪掉 40，或加括弧寫成參考尺度 (40)。半圓凹槽標了寬度又標 R5，也是同一種錯。','測驗 Q10、Q21、Q24']];
+PK[1][1]=()=>F.big('R16',1);PK[1][2]=()=>F.big('φ32',0);
+add(3,'圖面大家來找碴',47,()=>{
+const board=()=>{const n=PK.filter((_,i)=>st.pk2[i]).length;split(`<div style="width:100%;height:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:.6rem;padding:.5rem">${PK.map((p,i)=>{const s=st.pk2[i];return`<button data-p="${i}" style="border-radius:.8rem;font-size:1.05rem;padding:.3rem;color:${s?'#fff':'#241d1a'};background:${s==1?'#08703f':s?'#6b5f59':'#ffe3a0'}"><b style="font:600 2.6rem/1.1 Barlow,sans-serif;display:block">${i+1}</b>${s==1?'治好了':s?'看過解答':'待診'}</button>`}).join('')}</div>`,`<h2>八張病圖，選一張開診</h2><p>${W('30 秒內想一想：','慢慢看，先在心裡回答：')}<b>哪裡錯？怎麼改？</b><br>再用手指直接點出圖上的病灶。</p><p>已開診 <b>${n}</b>／8，自己找到 <b>${st.pk2.filter(x=>x==1).length}</b> 張</p><div class="fb"></div>${NEXT}`);if(n==8)win();on('[data-p]',e=>open(+e.dataset.p))};
+const open=i=>{const p=PK[i];let fin=0;split(SV(p[1]()),`<h2>病圖 ${i+1}：${p[0]}</h2><p id="hp">點出圖上標錯的地方。</p><div class="row">${home()?'':'<button class="b" data-cd style="font-size:1.6rem">30 秒</button>'}<button class="b w" data-v>${W('直接揭曉','想不出來，看解答')}</button></div><div class="fb"></div><div class="row push"><button class="b f" data-nx hidden>${i<7?'下一張病圖':'回到病圖牆'}</button><button class="b w" data-bk>病圖牆</button></div>`);
+const cb=$('[data-cd]',root);if(cb){cd(cb,30);cb.click()}
+const rev=s=>{if(fin)return;fin=1;if(st.pk2[i]!=1)st.pk2[i]=s;save();cb&&cb.remove();$('[data-v]',root).remove();$('#hp').remove();const h=p[3];$('svg',paper()).insertAdjacentHTML('beforeend',`<ellipse cx="${h[0]}" cy="${h[1]}" rx="${h[2]}" ry="${(h[3]||Math.min(h[2],70))}" fill="none" stroke="#d1370f" stroke-width="7"/>`);fb(1,`${s==1?'找到了！':''}${p[4]}<br><span style="color:#ffe27a">處方：${p[5]}</span><br><small style="font-weight:500">${p[6]}</small>`);$('[data-nx]',root).hidden=false;after(()=>{paper().innerHTML=SV(p[2]()+`<g transform="translate(540 28)"><rect x="-55" y="-24" width="110" height="48" rx="8" fill="#08703f"/><text text-anchor="middle" y="9" font-size="26" font-weight="700" fill="#fff">改正後</text></g>`)},2600)};
+$('svg',paper()).addEventListener('click',e=>{if(fin)return;const[x,y]=pt(e.currentTarget,e),h=p[3];if(((x-h[0])/h[2])**2+((y-h[1])/(h[3]||Math.min(h[2],70)))**2<=1.15)rev(1);else{bad();$('#hp').textContent='不是這裡，再找找看。';e.currentTarget.insertAdjacentHTML('beforeend',`<path d="M${x-14} ${y-14}l28 28m0-28l-28 28" stroke="#8a7f79" stroke-width="6"/>`)}});
+on('[data-v]',()=>rev(2));on('[data-nx]',()=>{off.forEach(f=>f());off=[];i<7?open(i+1):board()});on('[data-bk]',()=>{off.forEach(f=>f());off=[];board()})};board()});
+
+add(4,'下課快篩',49.5,()=>quiz({num:1,s:5,items:[
+{q:'圖放大成 2:1，實物長 50mm，數字標多少？',big:'比例 2:1<br>實物 50',op:['25','100','50','200'],a:2,y:'永遠標實物長度 50！（測驗 Q10）'},
+{q:'(50) 和 <u>40</u> 各代表什麼？',big:'(50)　<u>40</u>',op:['參考尺度、未按比例尺度','未按比例尺度、參考尺度','基準尺度、主要尺度','重要尺度、功能尺度'],a:0,y:'加括弧是參考尺度；下加橫線是未按比例尺度。（測驗 Q11、Q12）'},
+{q:'錐體長 100mm，兩端直徑差 2.5mm，錐度是多少？',big:'2.5 ÷ 100 ＝ ？',op:['1/20','1/25','1/30','1/40'],a:3,y:'2.5 ÷ 100 ＝ 1/40。（評量 Q17）'},
+{q:'先標各位置大小，再標相鄰間隔，是哪一種曲線標註法？',fig:CV[2][2]().join(''),op:['曲線法','支距法','坐標軸線法','基準線法'],a:1,y:'支距法，一節一節量。（測驗 Q23、評量 Q20）'}]}));
+
+add(4,'出院囑咐',50,()=>{split(`<div class="big" style="font-size:2.7rem;text-align:left;line-height:1.75">線條分身術<br>數字看左上<br>小內大外排隊<br>指線只講悄悄話</div>`,`<h2>${W('全班齊喊四大天條，出院！','記住四大天條，準備出院！')}</h2><ul><li>中心線、輪廓線可當界線，不可當尺度線</li><li>水平朝上、垂直朝左，寫在線上方</li><li>小尺度在內，大尺度在外</li><li>指線只帶註解，不標尺度</li><li>比例怎麼變，數字都寫實物長度</li><li>錐度、斜度符號，尖端永遠朝右</li></ul>${W('<p>回家作業：打開同一個網頁，選「在家複習」，再做自我檢測。</p><button class="b push" data-home>回到首頁</button>','<p>最後一關是自我檢測，看看你能不能出院。</p>'+NEXT)}`);on('[data-home]',()=>go(0));if(st.run){st.run=false;clock()}good()});
+
+/* ---------- 在家複習：檢測題庫（每題第一個選項是正解，顯示時會洗牌） ---------- */
+const BK=[
+['要完整描述一個物體，圖上必須有哪兩樣？',['形狀和大小','形狀和顏色','大小和重量','方向和距離'],'形狀用視圖表示，大小用尺度表示。','鐵水報廢慘案'],
+['尺度標註的目的，是決定物件的什麼？',['大小和位置','形狀和方向','材質和重量','公差和配合'],'大小尺度 S 加位置尺度 L，才是完整標註。','大小 S 還是位置 L？'],
+['下面哪一種線可以兼差當尺度界線？',['中心線','虛線','割面線','指線'],'中心線、輪廓線都可以當尺度界線。','天條一　線條分身術'],
+['尺度線應該用哪一種線？',['另外畫的細實線','輪廓線','中心線','中心線的延長線'],'尺度線只能專任，不能用中心線或輪廓線代替。','天條一　線條分身術'],
+['尺度界線和輪廓線之間，要留多少空隙？',['約 1mm','完全接觸','約 5mm','約 10mm'],'留約 1mm 空隙，才分得出哪條是輪廓線。','天條一　線條分身術'],
+['尺度界線要超出尺度線多少？',['約 2～3mm','剛好切齊','約 10mm','約 1mm 以下'],'多伸出約 2～3mm。','天條一　線條分身術'],
+['相鄰兩條尺度線的間隔，大約是？',['字高的 2 倍','字高的一半','字高的 5 倍','固定 1mm'],'約字高的 2 倍，數字才放得下。','天條一　線條分身術'],
+['尺度線箭頭的夾角是幾度？',['20°','10°','45°','60°'],'夾角 20°，長度等於數字字高 h。','天條一　線條分身術'],
+['垂直方向的尺度數字，要朝哪裡寫？',['朝左','朝右','朝上','朝下'],'水平朝上、垂直朝左，都寫在尺度線上方。','天條二　數字看左上'],
+['尺度數字碰到中心線時，該怎麼辦？',['中心線斷開讓路','數字省略不寫','讓中心線穿過數字','尺度線斷開讓路'],'是中心線或剖面線要讓開，尺度線不可中斷。','天條二　數字看左上'],
+['連續好幾個狹窄尺度，相鄰箭頭擠不下，可以怎麼做？',['用清楚的小圓點代替','乾脆不畫','改用粗實線','改用指線標尺度'],'相鄰箭頭可用小圓點代替，數字分高低兩排寫。','天條二　數字看左上'],
+['同一側有好幾個尺度，應該怎麼排？',['小的靠近圖形，大的排外面','大的靠近圖形，小的排外面','隨便排都可以','全部擠在同一條線'],'小內大外，線條才不會交叉。','天條三　小內大外排隊'],
+['這張圖哪裡標錯了？',['大尺度排在最內側','數字方向錯了','少了直徑符號','不該用細實線'],'30 應該放到最外側，由內到外是 17、23、30。','天條三　小內大外排隊',()=>F.order([2,0,1])],
+['左右完全對稱的機件，以中心線為基準時，可以省略什麼？',['位置尺度','所有大小尺度','中心線','直徑符號'],'對稱時位置可以由大小推算出來。','練習　找出基準面'],
+['指線和水平線的夾角，大約是？',['45° 或 60°','0°','90°','20° 或 75°'],'用細實線畫，約成 45° 或 60°。','天條四　指線只講悄悄話'],
+['指線可以拿來做什麼？',['引出註解','代替尺度線','代替尺度界線','標註長度'],'指線只能帶註解，不可標尺度。','天條四　指線只講悄悄話'],
+['尺度寫成 (50)，代表什麼？',['參考尺度','未按比例尺度','基準尺度','重要尺度'],'加括弧就是參考尺度。','練習　破解註解暗號'],
+['尺度數字下面加一條橫線，代表什麼？',['未按比例尺度','參考尺度','重要尺度','多餘尺度'],'下加橫線，表示這個尺度沒有按比例畫。','練習　破解註解暗號'],
+['圖面旁邊寫「圓角均為 R5」，這是？',['一般註解','特有註解','參考尺度','位置尺度'],'整張圖共用的說明，就是一般註解。','練習　破解註解暗號'],
+['這段圓弧的半徑是 20，正確標法是？',['φ40','R20','20R','40φ'],'大於半圓要標直徑，20×2＝40，符號寫在前面。','符號通關速查表',()=>F.big('?',0)],
+['球面半徑 60，應該寫成？',['SR60','RS60','R60S','球R60'],'球面符號 S 永遠排最前面。','符號通關速查表'],
+['全圓的直徑，優先標在哪個視圖？',['非圓形的視圖','圓形的視圖','立體圖','標題欄'],'原則上標在非圓形的視圖上。','符號通關速查表'],
+['這張弧長標註錯在哪裡？',['尺度線應該是同心圓弧','少了半徑符號','數字應該寫在下方','不該畫尺度界線'],'弧長的尺度線永遠是同心圓弧。','符號通關速查表',()=>F.arc('30',1)],
+['30° 的去角，應該怎麼標？',['寬度和角度分開標','寫成「寬度×30°」','只標角度','只標寬度'],'只有 45° 才能用乘號簡寫。','符號密室'],
+['半圓凹槽寬 16，應該怎麼標？',['只標寬度 16','標寬度 16 再標 R8','只標 R8','標 φ16'],'標相距寬度就夠了，再標實半徑就多餘。','符號密室',()=>F.slot('?')],
+['圖上寫 t5，是什麼意思？',['板厚 5mm','錐度 1:5','5 個孔','圓角半徑 5'],'板料厚度在數字前加 t。','符號通關速查表',()=>F.plate('t5')],
+['這個錐度標註哪裡錯了？',['符號尖端應該朝右','比值應該寫 5:1','不可以用指線','錐度要標在標題欄'],'錐度、斜度符號的尖端永遠指向右方。','錐度與斜度計算機',()=>F.taper(-1)],
+['大徑 40、小徑 30、長 100，錐度是多少？',['1/10','1/4','1/5','1/20'],'(40 − 30) ÷ 100 ＝ 1/10','白板心算搶答'],
+['錐度 1:10、長 60、大徑 30，小徑是多少？',['24','20','27','29'],'直徑差＝60 ÷ 10＝6，30 − 6＝24。','白板心算搶答'],
+['長 200，大端高 20，小端高 10，斜度是多少？',['1/20','1/10','1/2','1/200'],'(20 − 10) ÷ 200 ＝ 1/20','白板心算搶答'],
+['比例 1:2 的圖，在圖面上量到 30mm，尺度數字應該寫多少？',['60','30','15','1:2'],'實物是圖面的 2 倍，數字寫實物長度 60。','比例鐵律'],
+['所有位置都從同一端量起，是哪一種曲線標註法？',['坐標軸線法','支距法','曲線法','比例法'],'以一端為基準，就是坐標軸線法。','不規則曲線三法',()=>CV[1][2]().join('')],
+['先標各處大小，再標一節一節的間隔，是哪一種方法？',['支距法','坐標軸線法','曲線法','基準面法'],'標相鄰間隔，就是支距法。','不規則曲線三法',()=>CV[2][2]().join('')],
+['開始標註尺度時，第一步是什麼？',['選基準面、基準線','填上數字','畫箭頭','寫註解'],'先決定從哪裡量起，再標大小、位置。','標註順序排排站']];
+const TIP={'天條二　數字看左上':'水平朝上、垂直朝左。七個規則都點過一次。','天條三　小內大外排隊':'像拍團體照，矮的站內側，高的站外側。','天條四　指線只講悄悄話':'指線只帶註解，不標尺度。括弧是參考，底線是未按比例。','鐵水報廢慘案':'先按「現在就澆鑄」看看會怎樣，再把尺度一個一個補上去。','大小 S 還是位置 L？':'問自己：這個數字在說「多大」，還是在說「離基準面多遠」？','比例鐵律':'師傅是照數字做，不是照圖的大小做。','認識標註七零件':'先在名稱按鈕選一個，再到圖上點它的位置。','天條一　線條分身術':'界線可以兼差，尺度線只能專任。','練習　O／X 快問':'想想：界線可以兼差，尺度線不行。','練習　把數字轉正':'口訣是水平朝上、垂直朝左，而且寫在線的上方。','練習　拖動尺度線':'像拍團體照，矮的站內側、高的站外側。按住綠色線上下拖動。','練習　找出基準面':'看所有尺度線在哪一側對齊。','練習　調整指線角度':'兩個標準角度，一個是直角的一半，一個是正三角形的角。','練習　破解註解暗號':'括弧＝參考，底線＝未按比例，只指一處＝特有，整張圖共用＝一般。','符號通關速查表':'八個符號都點過一次，特別記紅色的陷阱。','符號密室':'符號永遠寫在數字前面，S 又排在最前面。','起模大考驗':'先試直壁，再試有斜度的，比較砂型的差別。','錐度與斜度計算機':'拉滑桿，看看長度每走幾格，直徑或高度差 1 格。','白板心算搶答':'錐度＝(D − d) ÷ L，斜度＝(H − h) ÷ L。拿紙筆算算看。','不規則曲線三法':'每一種都按「一步一步標」，看看是從哪裡量起。','標註順序排排站':'先找基準、標大小、標位置、畫線填數字，最後校核。','圖面大家來找碴':'一張圖只有一個主要錯誤，直接點在錯的地方。','下課快篩':'答錯可以再選，看完說明再往下。','自我檢測':'每次隨機出 10 題，答錯的會自動收進錯題本。'};
+const MAP=()=>S.findIndex(s=>s.t==='關卡地圖'),idx=t=>S.findIndex(s=>s.t===t),mixed=x=>{x=[...x];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+function exam(ids,full){let k=0,hit=0;const miss=[];
+const ask=()=>{const id=ids[k],b=BK[id],o=mixed([0,1,2,3]);let dead=0;split(b[4]?SV(b[4]()):`<div class="big" style="font-size:5rem">第 ${k+1} 題</div>`,`<div class="dots">${ids.map((_,i)=>`<i class="${i<=k?'d':''}"></i>`).join('')}</div><h2>${b[0]}</h2><div class="row">${o.map((v,i)=>`<button class="opt" data-o="${v}"><i>${'ABCD'[i]}</i><span>${b[1][v]}</span></button>`).join('')}</div><div class="fb" aria-live="polite"></div><button class="b f push" data-nx hidden>${k<ids.length-1?'下一題':'看成績'}</button>`);if(!b[4])root.classList.add('nofig');
+on('.opt',e=>{if(dead)return;dead=1;const ok=e.dataset.o==='0';$('.opt[data-o="0"]',root).classList.add('ok');if(ok){hit++;st.wrong=st.wrong.filter(x=>x!==id)}else{e.classList.add('no');miss.push(id);if(!st.wrong.includes(id))st.wrong.push(id)}fb(ok,(ok?'答對了！':'答錯了。')+b[2]);save();const n=$('[data-nx]',root);n.hidden=false;n.scrollIntoView({block:'nearest'})});
+$('[data-nx]',root).onclick=()=>{if(++k<ids.length)ask();else end()}};
+const end=()=>{const sc=Math.round(hit/ids.length*100);if(full){st.best=Math.max(st.best,sc);if(sc>=80)st.done['自我檢測']=1}save();
+split(`<div class="wr">${miss.length?miss.map(m=>`<div><b>${BK[m][0]}</b><br>正解：${BK[m][1][0]}。${BK[m][2]}<br><button data-j="${BK[m][3]}">回去複習這一關</button></div>`).join(''):'<div class="big">全部答對！</div>'}</div>`,`<h2>${full?`${sc} 分`:`答對 ${hit}／${ids.length} 題`}</h2><p>${full?(sc>=80?'達到 80 分，可以出院了！':'80 分才能出院，看看錯在哪裡，再挑戰一次。'):(st.wrong.length?`錯題本還有 ${st.wrong.length} 題。`:'錯題本已經清空！')}</p>${st.nm?`<p id="who"></p>`:''}<button class="b f" data-a>再考 10 題</button><button class="b" data-w ${st.wrong.length?'':'hidden'}>只練錯題（${st.wrong.length} 題）</button><button class="b w" data-m>回到關卡地圖</button>`);root.classList.add('res');if(st.nm)$('#who').textContent=st.nm+'，'+new Date().toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'});if(sc>=80)good();
+on('[data-j]',e=>go(idx(e.dataset.j)));on('[data-a]',()=>exam(draw(),1));on('[data-w]',()=>exam(mixed(st.wrong).slice(0,10)));on('[data-m]',()=>go(MAP()))};ask()}
+const draw=()=>mixed(BK.map((_,i)=>i)).slice(0,10);let onlyWrong=0;
+add(4,'自我檢測',50,()=>{const w=onlyWrong&&st.wrong.length;onlyWrong=0;w?exam(mixed(st.wrong).slice(0,10)):exam(draw(),1)},1);
+add(4,'關卡地圖',50,()=>{const V=S.map((_,k)=>k).filter(k=>k&&S[k].t!=='關卡地圖'),d=V.filter(k=>st.done[S[k].t]).length,p=Math.round(d/V.length*100),nx=V.find(k=>!st.done[S[k].t]);
+stage.innerHTML=`<section class="map"><div>${PH.map((h,g)=>`<h3>${W(h,['報廢慘案','四大天條','符號與錐斜度','圖面找碴','出院檢查'][g])}</h3><div class="lv">${V.filter(k=>S[k].p===g).map(k=>`<button data-go="${k}" class="${st.done[S[k].t]?'dn':''}"><i>${V.indexOf(k)+1}</i><span>${S[k].t}${st.done[S[k].t]?'<br><small>已過關</small>':''}</span></button>`).join('')}</div>`).join('')}</div><div class="side"><h2>我的病歷表</h2><div class="pct">${d}／${V.length} 關</div><div class="bar"><i style="width:${p}%"></i></div><button class="b f" data-go="${nx??V[0]}">${d?(nx?'繼續下一關':'從頭再複習'):'從第一關開始'}</button><p>自我檢測最高分：<b>${st.best?st.best+' 分':'還沒考'}</b></p><button class="b" data-go="${idx('自我檢測')}">考 10 題自我檢測</button><button class="b w" data-wr ${st.wrong.length?'':'hidden'}>練習錯題本（${st.wrong.length} 題）</button><label for="nm">座號或暱稱（選填）</label><input type="text" id="nm" maxlength="12" autocomplete="off"><p style="font-size:1rem">會顯示在成績頁，方便截圖交給老師。紀錄只存在這台裝置的瀏覽器裡。</p><button class="b w" data-rs>清除我的紀錄</button></div></section>`;root=stage.firstElementChild;stage.scrollTop=0;
+$('#nm').value=st.nm;$('#nm').oninput=e=>{st.nm=e.target.value;save()};on('[data-go]',e=>go(+e.dataset.go));on('[data-wr]',()=>{onlyWrong=1;go(idx('自我檢測'))});let sure=0;on('[data-rs]',b=>{if(!sure){sure=1;b.textContent='再按一次，確定清除';return}Object.assign(st,{done:{},wrong:[],best:0,nm:'',pk2:[]});go(MAP())})},1);
+
+/* ---------- 外框 ---------- */
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function clock(){$('#ct').textContent=fmt(st.el);const e=S[st.i].e*60,d=st.el-e;$('#cs').textContent=!st.run?(st.el?'已暫停':'尚未開始'):d>30?`超過 ${Math.ceil(d/60)} 分`:`本關到 ${fmt(e)}`}
+let th;const toast=(t,undo)=>{const e=$('#toast');e.hidden=false;e.innerHTML=`<span>${t}</span>`+(undo?'<button>復原</button>':'<span></span>');if(undo)$('button',e).onclick=()=>{undo();e.hidden=true};clearTimeout(th);th=setTimeout(()=>e.hidden=true,4000)};
+function go(i){i=Math.max(0,Math.min(S.length-1,i));off.forEach(f=>f());off=[];st.i=i;document.body.classList.toggle('cov',!i);if(i)st.last=i;const s=S[i];
+const V=S.map((_,k)=>k).filter(vis),at=V.indexOf(i);
+$('#ph').innerHTML=PH.map((p,k)=>`<button data-ph="${k}" class="${k==s.p?'on':k<s.p?'past':''}">${p}</button>`).join('');
+$('#ttl').textContent=s.t==='關卡地圖'||!i?s.t:`${at}／${V.length-(home()?2:1)}　${s.t}`;const nx=home()?s.t!=='關卡地圖':at<V.length-1;$('#prev').disabled=!i;$('#next').disabled=!nx;$('#prev').style.opacity=i?1:.4;$('#next').style.opacity=nx?1:.4;$('#note').innerHTML=`<b>複習提示</b><br>${TIP[s.t]||'照著畫面上的說明操作就可以。'}`;
+s.r();$('#toast').hidden=true;clr();clock();save();try{history.replaceState(null,'',(home()?'#h':'#s')+i)}catch(e){}}
+const vis=k=>!S[k].h||home();
+function setMode(m){m='h';st.mode=m;document.body.classList.toggle('home',m==='h'&&st.i>=0);$('#bnote').hidden=m!=='h';if(m!=='h'){$('#note').hidden=true;$('#bnote').setAttribute('aria-pressed','false')}if(m==='h'){st.run=false;if(cv)$('#bpen').click()}}
+const move=d=>{if(home()&&st.i===MAP()){go(d>0?st.i:0);return}let k=st.i+d;while(S[k]&&!vis(k))k+=d;if(S[k])go(k)};$('#bmap').onclick=()=>go(MAP());
+stage.addEventListener('click',e=>{if(e.target.closest('[data-next]')){win();move(1)}});
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);$('#ph').onclick=e=>{const b=e.target.closest('[data-ph]');if(b)go(+b.dataset.ph?S.findIndex(s=>s.p==b.dataset.ph):st.i?1:0)};
+addEventListener('keydown',e=>{if(/INPUT/.test(e.target.tagName)||$('#pick').open)return;if(['ArrowRight','PageDown'].includes(e.key))move(1);if(['ArrowLeft','PageUp'].includes(e.key))move(-1)});
+$('#clk').onclick=()=>{st.run=!st.run;clock();save()};setInterval(()=>{if(st.run){st.el++;clock();if(st.el%5==0)save();if(PE.includes(st.el/60)){beep(784,.4,'triangle');beep(1047,.5,'triangle',.3);toast(`時間到 ${st.el/60} 分，${PH[PE.indexOf(st.el/60)]}階段結束`)}}},1000);
+$('#bsnd').onclick=e=>{snd=!snd;e.currentTarget.setAttribute('aria-pressed',snd);tick()};
+$('#bnote').onclick=e=>{const n=$('#note');n.hidden=!n.hidden;e.currentTarget.setAttribute('aria-pressed',!n.hidden)};
+$('#bfs').onclick=()=>{const no=()=>toast('這個視窗不能全螢幕，請按鍵盤 F11');try{document.fullscreenElement?document.exitFullscreen():(document.documentElement.requestFullscreen?.()||Promise.reject()).catch(no)}catch(e){no()}};
+/* 畫筆：覆蓋在可見畫面上 */
+col='#c8171e';function clr(){if(cv){cv.width=stage.clientWidth;cv.height=stage.clientHeight}}
+$('#bpen').onclick=e=>{const o=!cv;e.currentTarget.setAttribute('aria-pressed',o);$('#pt').hidden=!o;if(!o){cv.remove();cv=null;return}cv=document.createElement('canvas');cv.id='pen';const r=stage.getBoundingClientRect();Object.assign(cv.style,{position:'fixed',left:0,top:r.top+'px',right:'auto',bottom:'auto',width:r.width+'px',height:r.height+'px'});document.body.append(cv);clr();const x=cv.getContext('2d'),p={};
+const xy=v=>{const b=cv.getBoundingClientRect();return[(v.clientX-b.left)*cv.width/b.width,(v.clientY-b.top)*cv.height/b.height]};
+cv.onpointerdown=v=>{cv.setPointerCapture(v.pointerId);p[v.pointerId]=xy(v)};cv.onpointermove=v=>{const a=p[v.pointerId];if(!a)return;const b=xy(v);x.strokeStyle=col;x.lineWidth=Math.max(4,innerWidth/350);x.lineCap='round';x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke();p[v.pointerId]=b};cv.onpointerup=cv.onpointercancel=v=>delete p[v.pointerId]};
+$('#pt').onclick=e=>{if(e.target.dataset.c){col=e.target.dataset.c;$$('#pt [data-c]').forEach(b=>b.style.outline=b===e.target?'4px solid #ffcb4d':'')}if('clr'in e.target.dataset)clr()};
+addEventListener('resize',()=>{if(cv){const r=stage.getBoundingClientRect();Object.assign(cv.style,{top:r.top+'px',width:r.width+'px',height:r.height+'px'});clr()}});
+/* 抽號，不重複 */
+let size=36,used=[];try{size=+localStorage.getItem('dimERn')||36}catch(e){}const ps=d=>{size=Math.max(2,Math.min(60,size+d));used=[];$('#ps').textContent=size;try{localStorage.setItem('dimERn',size)}catch(e){}};ps(0);
+$('#bpick').onclick=()=>{$('#pn').textContent='–';$('#pick').showModal()};$('#pm').onclick=()=>ps(-1);$('#pp').onclick=()=>ps(1);$('#px').onclick=()=>$('#pick').close();
+$('#pg').onclick=()=>{$('#pg').disabled=true;if(used.length>=size)used=[];const pool=Array.from({length:size},(_,i)=>i+1).filter(n=>!used.includes(n)),w=pool[Math.floor(Math.random()*pool.length)];let n=0;const t=setInterval(()=>{$('#pn').textContent=1+Math.floor(Math.random()*size);tick();if(++n>14){clearInterval(t);$('#pn').textContent=w;used.push(w);good();$('#pg').disabled=false}},70)};
+const route=()=>{if(location.hash==='#home')return['h',MAP()];const m=location.hash.match(/^#([sh])(\d+)$/);return m&&S[+m[2]]?['h',+m[2]]:null};
+addEventListener('hashchange',()=>{const n=route();if(n&&(n[0]!==st.mode||n[1]!==st.i)){setMode(n[0]);go(n[1])}});
+const start=d=>{let o=d&&d.done?d:null,hot=!!o;if(!o)try{o=JSON.parse(localStorage.getItem('dimER-student'))}catch(e){}if(o)for(const k in st)if(o[k]!=null&&typeof o[k]===typeof st[k])st[k]=o[k];if(o?.last)st.last=Math.min(o.last,24);if(!hot)st.run=false;st.wrong=st.wrong.filter(k=>BK[k]);const n=hot?[st.mode,st.i]:route()||[st.mode,0];setMode(n[0]);go(n[1])};
+window.claude?.hot?.snapshot?.(()=>st);window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body></html>
